@@ -30,9 +30,9 @@ h3{font-size:24px}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center}
 .seal{width:72px;height:72px;background:var(--red);color:#fbe9d6;display:grid;grid-template-columns:1fr 1fr;place-items:center;font-size:28px;line-height:1;border-radius:6px;padding:6px;box-shadow:inset 0 0 0 3px #f6d9c2,inset 0 0 0 5px var(--red)}
 .lead{color:var(--mute);margin:8px 0 0;max-width:62ch}
-form{margin-top:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:12px;align-items:end;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:10px;padding:16px}
+form{margin-top:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) auto minmax(0,.8fr) auto;gap:12px;align-items:end;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:10px;padding:16px}
 label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
-input[type=text],input[type=date],input[type=time]{width:100%;font:16px 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;color-scheme:dark}
+input[type=text],input[type=date],input[type=time],input[type=number]{width:100%;font:16px 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;color-scheme:dark}
 input:focus-visible,button:focus-visible,.seg label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;min-height:44px}
 .seg label{margin:0;display:grid;place-items:center;padding:0 16px;cursor:pointer;color:var(--ink);font-size:16px}
@@ -42,10 +42,23 @@ button{font:600 16px 'Be Vietnam Pro',sans-serif;min-height:44px;padding:0 22px;
 button:hover{background:#e04e35}
 .note{font-size:14px;color:var(--mute);margin:10px 0 0}
 .err{color:#ff9c84}
-.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(150px,auto));min-width:640px;border:2px solid var(--gold);background:var(--bg2);border-radius:4px}
-.cell{position:relative;border:1px solid var(--line);padding:8px 9px 26px;overflow:hidden;font-size:14px;line-height:1.35}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(232px,auto));min-width:860px;border:2px solid var(--gold);background:var(--bg2);border-radius:4px}
+.cell{position:relative;border:1px solid var(--line);padding:8px 9px 30px;overflow:hidden;font-size:14px;line-height:1.35}
+.ax{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px;font-size:12.5px;line-height:1.32}
+.ax .col{display:flex;flex-direction:column}
+.ax .col span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax .col.r{text-align:right}
+.ax .ring{opacity:.78}
+.ax i{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}
+.ax em{font-style:normal;font-size:11px;background:var(--red);color:#fff;border-radius:3px;padding:0 3px;margin-left:3px}
+.lu{margin-top:5px;padding-top:4px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.35;color:var(--jade);display:flex;flex-wrap:wrap;gap:0 7px}
+.lu .bad{color:#e88e7a}
+.foot .ts{color:var(--ink);opacity:.85}
+.foot .thn{margin-left:auto;color:var(--mute)}
+.foot .thb{background:var(--jade);color:#10241a;border-radius:3px;padding:0 5px;font-weight:600}
+.cell.th{outline:1px dashed var(--jade);outline-offset:-4px}
 .cell.menh{background:linear-gradient(160deg,#3c1813,var(--bg2) 70%)}
 .cell.now{box-shadow:inset 0 0 0 2px var(--jade)}
 .hz{position:absolute;right:4px;bottom:-14px;font-family:var(--hfont);font-size:64px;color:var(--gold);opacity:.09;pointer-events:none}
@@ -53,13 +66,11 @@ button:hover{background:#e04e35}
 .pn{font-weight:600;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.02em}
 .cell.menh .pn{color:#ffd88a}
 .cz{color:var(--mute);font-size:13px;white-space:nowrap}
-.mains{list-style:none;margin:0 0 6px;padding:0;font-weight:600;font-size:15px}
+.mains{list-style:none;margin:0 0 5px;padding:0;font-weight:600;font-size:15px}
 .mains li{white-space:nowrap}
 .mains i{font-style:normal;font-size:13px;font-weight:500;opacity:.8;margin-left:2px}
-.mains em,.aux em{font-style:normal;font-size:13px;background:var(--red);color:#fff;border-radius:3px;padding:0 4px;margin-left:4px;font-weight:500}
+.mains em{font-style:normal;font-size:13px;background:var(--red);color:#fff;border-radius:3px;padding:0 4px;margin-left:4px;font-weight:500}
 .mains .b-H{opacity:.62}
-.aux{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:13px;color:var(--mute)}
-.aux .bad{color:#e88e7a}
 .foot{position:absolute;left:9px;right:9px;bottom:5px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
 .foot b{background:var(--gold);color:#2a1206;border-radius:3px;padding:0 5px;font-weight:600}
 .foot .tt{border:1px solid var(--mute);border-radius:3px;padding:0 4px}
@@ -70,7 +81,7 @@ button:hover{background:#e04e35}
 .center dl{display:grid;grid-template-columns:auto auto;justify-content:center;gap:2px 12px;margin:0;font-size:14px;position:relative;text-align:left}
 .center dt{color:var(--mute)}.center dd{margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:10px}
-.oracle{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;overflow:hidden}
+.oracle{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 28px}.oracle .hd,.oracle .medal{grid-column:1}.oracle .body{grid-column:2;grid-row:1/span 2}
 .oracle .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .oracle .hd .han{font-size:44px;color:var(--gold);line-height:1;white-space:nowrap}
 .medal{display:flex;justify-content:center;gap:8px;margin:12px 0}
@@ -101,8 +112,8 @@ button:hover{background:#e04e35}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer p{max-width:80ch;margin:0 0 8px}
 .vert{position:fixed;right:max(1.2vw,6px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--hfont);font-size:30px;letter-spacing:.4em;color:var(--gold);opacity:.14;pointer-events:none}
-@media(max-width:1280px){.main{grid-template-columns:minmax(0,1fr)}.oracle{position:static;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:0 24px}.oracle .hd,.oracle .medal{grid-column:1}.oracle .body{grid-column:2;grid-row:1/span 2}.palaces{grid-template-columns:repeat(2,minmax(0,1fr))}.vert{display:none}}
-@media(max-width:900px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form .f-name{grid-column:1/-1}}
+@media(max-width:1280px){.palaces{grid-template-columns:repeat(2,minmax(0,1fr))}.vert{display:none}}
+@media(max-width:1000px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form .f-name{grid-column:1/-1}}
 @media(max-width:640px){.oracle{display:block}.palaces{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.seal{width:56px;height:56px;font-size:22px}.kv div{grid-template-columns:minmax(0,1fr);gap:0}form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -120,7 +131,7 @@ footer p{max-width:80ch;margin:0 0 8px}
 <div class="seal han" aria-hidden="true"><span>紫</span><span>微</span><span>斗</span><span>數</span></div>
 <div>
 <h1>Lá số Tử Vi Đẩu Số</h1>
-<p class="lead">Nhập ngày giờ sinh dương lịch, trang tự đổi sang âm lịch, an chính tinh và phụ tinh vào mười hai cung, rồi vẽ hình tượng ngôi sao đóng tại cung Mệnh của bạn.</p>
+<p class="lead">Nhập ngày giờ sinh dương lịch, trang tự đổi sang âm lịch, an đủ 14 chính tinh cùng hơn 90 phụ tinh, vòng Tràng Sinh, Bác Sĩ, Thái Tuế, tiểu hạn và sao lưu niên vào mười hai cung, rồi vẽ hình tượng ngôi sao đóng tại cung Mệnh của bạn.</p>
 </div>
 </div>
 <form id="f" autocomplete="off">
@@ -128,6 +139,7 @@ footer p{max-width:80ch;margin:0 0 8px}
 <div><label for="ngay">Ngày sinh (dương lịch)</label><input id="ngay" type="date" min="1900-01-31" max="2099-12-31" required></div>
 <div><label for="gio">Giờ sinh</label><input id="gio" type="time" required></div>
 <div><label>Giới tính</label><div class="seg" role="radiogroup"><label><input type="radio" name="gt" id="gt-nam" value="nam" checked>Nam</label><label><input type="radio" name="gt" id="gt-nu" value="nu">Nữ</label></div></div>
+<div><label for="nam">Năm xem hạn</label><input id="nam" type="number" min="1900" max="2100" inputmode="numeric"></div>
 <div><button type="submit" id="lap">Lập lá số</button></div>
 </form>
 <p class="note" id="msg"></p>
@@ -138,7 +150,7 @@ footer p{max-width:80ch;margin:0 0 8px}
 <div class="wrap main">
 <div>
 <div class="scroll"><div class="chart" id="chart"></div></div>
-<div class="legend"><span>Độ sáng: M miếu, V vượng, Đ đắc, B bình, H hãm</span><span><span class="e-Kim">Kim</span> · <span class="e-Moc">Mộc</span> · <span class="e-Thuy">Thủy</span> · <span class="e-Hoa">Hỏa</span> · <span class="e-Tho">Thổ</span></span><span>Số dưới mỗi cung: tuổi bắt đầu đại hạn; viền ngọc: đại hạn hiện tại</span></div>
+<div class="legend"><span>Độ sáng: M miếu, V vượng, Đ đắc, B bình, H hãm</span><span><span class="e-Kim">Kim</span> · <span class="e-Moc">Mộc</span> · <span class="e-Thuy">Thủy</span> · <span class="e-Hoa">Hỏa</span> · <span class="e-Tho">Thổ</span></span><span>Cột trái: cát tinh; cột phải: sát tinh, hung tinh</span><span>Dòng xanh: sao lưu niên năm xem hạn</span><span>Góc dưới: số tuổi đại hạn, vòng Tràng Sinh, chi tiểu hạn; viền ngọc: đại hạn hiện tại, viền chấm: tiểu hạn năm xem</span></div>
 </div>
 <aside class="oracle" id="oracle"></aside>
 </div>
@@ -192,7 +204,26 @@ const CUNG=[['Mệnh','命','bản thân, tính cách, năng lực'],['Huynh Đ�
 const BR={tuvi:'BĐMBVMMĐMBVB',thienco:'ĐĐHMMVĐĐVMMH',thaiduong:'HĐVVVMMĐHHHH',vukhuc:'VMVĐMHVMVĐMH',thiendong:'VHMĐHĐHHMHHĐ',liemtrinh:'VĐVHMHVĐVHMH',thienphu:'MBMBVĐMĐMBVĐ',thaiam:'VĐHHHHHĐVMMM',thamlang:'HMĐHVHHMĐHVH',cumon:'VHVMHHVHĐMHĐ',thientuong:'VĐMHVĐVĐMHVĐ',thienluong:'VĐVVMHMĐVHMH',thatsat:'MĐMHHVMĐMHHV',phaquan:'MVHHĐHMVHHĐH'};
 const HOA=[['liemtrinh','phaquan','vukhuc','thaiduong'],['thienco','thienluong','tuvi','thaiam'],['thiendong','thienco','vanxuong','liemtrinh'],['thaiam','thiendong','thienco','cumon'],['thamlang','thaiam','huubat','thienco'],['vukhuc','thamlang','thienluong','vankhuc'],['thaiduong','vukhuc','thaiam','thiendong'],['cumon','thaiduong','vankhuc','vanxuong'],['thienluong','tuvi','thienphu','vukhuc'],['phaquan','cumon','thaiam','thamlang']];
 const HOAN=['Lộc','Quyền','Khoa','Kỵ'];
-const AUX={locton:['Lộc Tồn','Thổ',0],kinhduong:['Kình Dương','Kim',1],dala:['Đà La','Kim',1],thienkhoi:['Thiên Khôi','Hỏa',0],thienviet:['Thiên Việt','Hỏa',0],vanxuong:['Văn Xương','Kim',0],vankhuc:['Văn Khúc','Thủy',0],taphu:['Tả Phù','Thổ',0],huubat:['Hữu Bật','Thủy',0],hoatinh:['Hỏa Tinh','Hỏa',1],linhtinh:['Linh Tinh','Hỏa',1],diakhong:['Địa Không','Hỏa',1],diakiep:['Địa Kiếp','Hỏa',1],thienma:['Thiên Mã','Hỏa',0],daohoa:['Đào Hoa','Mộc',0],hongloan:['Hồng Loan','Thủy',0],thienhy:['Thiên Hỷ','Thủy',0]};
+const AUX={
+locton:['Lộc Tồn','Thổ',0],taphu:['Tả Phù','Thổ',0],huubat:['Hữu Bật','Thủy',0],vanxuong:['Văn Xương','Kim',0],vankhuc:['Văn Khúc','Thủy',0],thienkhoi:['Thiên Khôi','Hỏa',0],thienviet:['Thiên Việt','Hỏa',0],
+thienma:['Thiên Mã','Hỏa',0],quocan:['Quốc Ấn','Thổ',0],duongphu:['Đường Phù','Mộc',0],thienquan:['Thiên Quan','Hỏa',0],thienphuc:['Thiên Phúc','Thổ',0],
+tamthai:['Tam Thai','Thủy',0],battoa:['Bát Tọa','Mộc',0],anquang:['Ân Quang','Mộc',0],thienquy:['Thiên Quý','Thổ',0],thaiphu:['Thai Phụ','Kim',0],phongcao:['Phong Cáo','Thổ',0],
+longtri:['Long Trì','Thủy',0],phuongcac:['Phượng Các','Mộc',0],giaithan:['Giải Thần','Mộc',0],thiengiai:['Thiên Giải','Hỏa',0],diagiai:['Địa Giải','Thổ',0],
+thienduc:['Thiên Đức','Hỏa',0],nguyetduc:['Nguyệt Đức','Hỏa',0],daohoa:['Đào Hoa','Mộc',0],hongloan:['Hồng Loan','Thủy',0],thienhy:['Thiên Hỷ','Thủy',0],
+hoacai:['Hoa Cái','Kim',0],thientai:['Thiên Tài','Thổ',0],thientho:['Thiên Thọ','Thổ',0],thientru:['Thiên Trù','Thổ',0],thieny:['Thiên Y','Thủy',0],vantinh:['Văn Tinh','Hỏa',0],
+kinhduong:['Kình Dương','Kim',1],dala:['Đà La','Kim',1],hoatinh:['Hỏa Tinh','Hỏa',1],linhtinh:['Linh Tinh','Hỏa',1],diakhong:['Địa Không','Hỏa',1],diakiep:['Địa Kiếp','Hỏa',1],
+thienhinh:['Thiên Hình','Hỏa',1],thiendieu:['Thiên Diêu','Thủy',1],thienkhong:['Thiên Không','Hỏa',1],kiepsat:['Kiếp Sát','Hỏa',1],phatoai:['Phá Toái','Hỏa',1],
+thienkhoc:['Thiên Khốc','Thủy',1],thienhu:['Thiên Hư','Thủy',1],cothan:['Cô Thần','Thổ',1],quatu:['Quả Tú','Thổ',1],luuha:['Lưu Hà','Thủy',1],
+amsat:['Âm Sát','Thủy',1],thiennguyet:['Thiên Nguyệt','Hỏa',1],dauquan:['Đẩu Quân','Hỏa',1],thienla:['Thiên La','Thổ',1],diavong:['Địa Võng','Thổ',1],thienthuong:['Thiên Thương','Thổ',1],thiensu:['Thiên Sứ','Thủy',1],
+bacsi:['Bác Sĩ','Thủy',0,1],lucsi:['Lực Sĩ','Hỏa',0,1],thanhlong:['Thanh Long','Thủy',0,1],tieuhao:['Tiểu Hao','Hỏa',1,1],tuongquan:['Tướng Quân','Mộc',0,1],tauthu:['Tấu Thư','Kim',0,1],philiem:['Phi Liêm','Hỏa',1,1],hythan:['Hỷ Thần','Hỏa',0,1],benhphu:['Bệnh Phù','Thổ',1,1],daihao:['Đại Hao','Hỏa',1,1],phucbinh:['Phục Binh','Hỏa',1,1],quanphu:['Quan Phủ','Hỏa',1,1],
+thaitue:['Thái Tuế','Hỏa',1,2],thieuduong:['Thiếu Dương','Hỏa',0,2],tangmon:['Tang Môn','Mộc',1,2],thieuam:['Thiếu Âm','Thủy',0,2],quanphuTT:['Quan Phù','Hỏa',1,2],tuphu:['Tử Phù','Kim',1,2],tuepha:['Tuế Phá','Hỏa',1,2],longduc:['Long Đức','Thủy',0,2],bachho:['Bạch Hổ','Kim',1,2],phucduc:['Phúc Đức','Thổ',0,2],dieukhach:['Điếu Khách','Hỏa',1,2],trucphu:['Trực Phù','Kim',1,2]};
+const BSR=['bacsi','lucsi','thanhlong','tieuhao','tuongquan','tauthu','philiem','hythan','benhphu','daihao','phucbinh','quanphu'];
+const TTR=['thaitue','thieuduong','tangmon','thieuam','quanphuTT','tuphu','tuepha','longduc','bachho','phucduc','dieukhach','trucphu'];
+const TSR=['Tràng Sinh','Mộc Dục','Quan Đới','Lâm Quan','Đế Vượng','Suy','Bệnh','Tử','Mộ','Tuyệt','Thai','Dưỡng'];
+const AUXORD=Object.keys(AUX);
+const AUXBR={kinhduong:'HĐHHĐHHĐHHĐH',dala:'HĐHHĐHHĐHHĐH',hoatinh:'HHĐĐĐĐĐHHHHH',linhtinh:'HHĐĐĐĐĐHHHHH',diakhong:'HHĐHHĐHHĐHHĐ',diakiep:'HHĐHHĐHHĐHHĐ'};
+const LTT=[2,3,5,6,5,6,8,9,11,0];
+const tg3=z=>[8,0,4].includes(z)?0:[5,9,1].includes(z)?1:[2,6,10].includes(z)?2:3; // Thân Tý Thìn | Tỵ Dậu Sửu | Dần Ngọ Tuất | Hợi Mão Mùi
 const MENHCHU=['Tham Lang','Cự Môn','Lộc Tồn','Văn Khúc','Liêm Trinh','Vũ Khúc','Phá Quân','Vũ Khúc','Liêm Trinh','Văn Khúc','Lộc Tồn','Cự Môn'];
 const THANCHU=['Linh Tinh','Thiên Tướng','Thiên Lương','Thiên Đồng','Văn Xương','Thiên Cơ'];
 const SINH={'Mộc':'Hỏa','Hỏa':'Thổ','Thổ':'Kim','Kim':'Thủy','Thủy':'Mộc'},KHAC={'Mộc':'Thổ','Thổ':'Thủy','Thủy':'Hỏa','Hỏa':'Kim','Kim':'Mộc'};
@@ -215,6 +246,21 @@ function lap(o){
   const g=[2,6,10].includes(yz)?0:[8,0,4].includes(yz)?1:[5,9,1].includes(yz)?2:3;
   const hoaS=[1,2,3,9][g],linhS=[3,10,10,10][g];
   const A={locton:lt,kinhduong:mod(lt+1),dala:mod(lt-1),thienkhoi:[1,0,11,11,1,0,1,6,3,3][yc],thienviet:[7,8,9,9,7,8,7,2,5,5][yc],vanxuong:mod(10-h),vankhuc:mod(4+h),taphu:mod(4+L.m-1),huubat:mod(10-(L.m-1)),hoatinh:mod(hoaS+(thuan?h:-h)),linhtinh:mod(linhS+(thuan?-h:h)),diakhong:mod(11-h),diakiep:mod(11+h),thienma:[2,11,8,5][[8,0,4].includes(yz)?0:[5,9,1].includes(yz)?1:[2,6,10].includes(yz)?2:3],daohoa:[9,6,3,0][[8,0,4].includes(yz)?0:[5,9,1].includes(yz)?1:[2,6,10].includes(yz)?2:3],hongloan:mod(3-yz),thienhy:mod(9-yz)};
+  const lt0=lt;
+  const m0=L.m-1,dd=L.d,cg=INT(mod(yz+1)/3),tg=tg3(yz);
+  Object.assign(A,{
+    longtri:mod(4+yz),phuongcac:mod(10-yz),giaithan:mod(10-yz),thienkhoc:mod(6-yz),thienhu:mod(6+yz),
+    cothan:[2,5,8,11][cg],quatu:[10,1,4,7][cg],hoacai:[4,1,10,7][tg],kiepsat:[5,2,11,8][tg],phatoai:[5,1,9][yz%3],
+    thienkhong:mod(yz+1),nguyetduc:mod(5+yz),thienduc:mod(9+yz),
+    thienhinh:mod(9+m0),thiendieu:mod(1+m0),thieny:mod(1+m0),thiengiai:mod(8+m0),diagiai:mod(7+m0),
+    amsat:mod(2-2*(m0%6)),thiennguyet:[10,5,4,2,7,3,11,7,2,6,10,2][m0],
+    tamthai:mod(A.taphu+dd-1),battoa:mod(A.huubat-(dd-1)),anquang:mod(A.vanxuong+dd-2),thienquy:mod(A.vankhuc-dd+2),
+    thaiphu:mod(6+h),phongcao:mod(2+h),
+    thienquan:[7,4,5,2,3,9,11,9,10,6][yc],thienphuc:[9,8,0,11,3,2,6,5,6,5][yc],luuha:[9,10,7,4,5,6,8,3,11,2][yc],thientru:[5,6,0,5,6,8,2,6,9,10][yc],vantinh:[5,6,8,9,8,9,11,0,2,3][yc],
+    quocan:mod(lt+8),duongphu:mod(lt+5),thientai:mod(menh+yz),thientho:mod(than+yz),dauquan:mod(yz-m0+h),
+    thienla:4,diavong:10,thienthuong:mod(menh-7),thiensu:mod(menh-5)});
+  BSR.forEach((k,i)=>A[k]=mod(lt+(thuan?i:-i)));
+  TTR.forEach((k,i)=>A[k]=mod(yz+i));
   for(const k in A)P[A[k]].aux.push({k});
   const hoa={};HOA[yc].forEach((s,i)=>hoa[s]=HOAN[i]);
   P.forEach(p=>{p.main.forEach(s=>s.hoa=hoa[s.k]);p.aux.forEach(s=>s.hoa=hoa[s.k])});
@@ -223,9 +269,30 @@ function lap(o){
   [[8,9],[6,7],[4,5],[2,3],[0,1]][yc%5].forEach(z=>P[z].triet=true);
   const banMenh=nap(yc,yz),e1=elemOf(banMenh),e2=elemOf(menhNap);
   const rel=e1===e2?'Mệnh và Cục cùng hành, bình hòa, dễ phát huy sở trường.':SINH[e2]===e1?'Cục sinh Mệnh: hoàn cảnh nâng đỡ bản thân, làm việc thuận lợi.':SINH[e1]===e2?'Mệnh sinh Cục: phải bỏ nhiều tâm sức, nhưng thành quả bền.':KHAC[e2]===e1?'Cục khắc Mệnh: đời nhiều thử thách, cần bền chí mới thành.':'Mệnh khắc Cục: thường phải tự lực, vất vả trước rồi mới nên.';
-  return{o,L,h,yc,yz,duong,nam,thuan,menh,than,cuc,cucName:CUCN[cuc],menhNap,banMenh,rel,P,menhChu:MENHCHU[menh],thanChu:THANCHU[yz%6],tv,tp};
+  const tsStart={2:8,5:8,3:11,4:5,6:2}[cuc];
+  for(let i=0;i<12;i++)P[mod(tsStart+(thuan?i:-i))].ts=i;
+  P.forEach(p=>{p.aux.sort((a,b)=>AUXORD.indexOf(a.k)-AUXORD.indexOf(b.k));p.aux.forEach(s=>{if(AUXBR[s.k])s.b=AUXBR[s.k][p.z]})});
+  // tiểu hạn
+  const thStart=[10,7,4,1][tg],thDir=nam?1:-1;
+  P.forEach(p=>p.th=mod(yz+thDir*(p.z-thStart)));
+  const pos={};P.forEach(p=>[...p.main,...p.aux].forEach(s=>pos[s.k]=p.z));
+  // lưu niên
+  const Y=o.yr||new Date().getFullYear(),yc2=mod(Y+6,10),yz2=mod(Y+8),age=Y-L.y+1;
+  const lt2=LTT[yc2],tg2=tg3(yz2);
+  const luu=[['Thái Tuế',yz2],['Tang Môn',mod(yz2+2)],['Bạch Hổ',mod(yz2+8)],['Lộc Tồn',lt2],['Kình Dương',mod(lt2+1)],['Đà La',mod(lt2-1)],['Thiên Mã',[2,11,8,5][tg2]],['Thiên Khốc',mod(6-yz2)],['Thiên Hư',mod(6+yz2)]];
+  P.forEach(p=>p.luu=[]);
+  luu.forEach(([n,z])=>P[z].luu.push({n,bad:!['Lộc Tồn','Thiên Mã'].includes(n)}));
+  const luuHoa=HOA[yc2].map((k,i)=>({k,hoa:HOAN[i],z:pos[k]}));
+  luuHoa.forEach(x=>P[x.z].luu.push({n:'Hóa '+x.hoa,on:x.k,bad:x.hoa==='Kỵ'}));
+  const thNow=age>0?mod(thStart+thDir*(age-1)):null;
+  const dhNow=P.find(p=>age>=p.dh&&age<p.dh+10)||null;
+  const dhHoa=dhNow?HOA[dhNow.can].map((k,i)=>({k,hoa:HOAN[i],z:pos[k]})):[];
+  const tamTai=[[2,3,4],[11,0,1],[8,9,10],[5,6,7]][tg].includes(yz2);
+  const nien={Y,yc:yc2,yz:yz2,age,th:thNow,dh:dhNow?dhNow.z:null,luuHoa,dhHoa,tamTai,namTuoi:yz2===yz,xung:yz2===mod(yz+6)};
+  const thuanLy=duong===(menh%2===0);
+  return{nien,pos,thuanLy,o,L,h,yc,yz,duong,nam,thuan,menh,than,cuc,cucName:CUCN[cuc],menhNap,banMenh,rel,P,menhChu:MENHCHU[menh],thanChu:THANCHU[yz%6],tv,tp};
 }
-return{lap,s2l,CAN,CHI,CANH,CHIH,CUNG,AUX,BR,mod};
+return{lap,s2l,CAN,CHI,CANH,CHIH,CUNG,AUX,BR,HOA,TSR,mod};
 })();
 </script>
 
@@ -284,15 +351,16 @@ const emblem=(k,ring=true)=>`<svg viewBox="0 0 200 200" role="img" aria-label="H
 
 /* ---------- render ---------- */
 const $=id=>document.getElementById(id);
+const sname=s=>s.k in S?S[s.k].n:AUX[s.k][0];
 function render(o){
   const c=T.lap(o),L=c.L,P=c.P;
-  const today=new Date(),tl=T.s2l(today.getDate(),today.getMonth()+1,today.getFullYear()),age=tl.y-L.y+1;
-  const sname=s=>s.k in S?S[s.k].n:AUX[s.k][0];
-  const auxHtml=s=>{const a=AUX[s.k];return`<span class="${a[2]?'bad':'e-'+EC[a[1]]}">${a[0]}${s.hoa?`<em>${s.hoa}</em>`:''}</span>`};
-  let cells=P.map(p=>{const[r,cl]=GP[p.z],cg=CUNG[p.cung],now=age>=p.dh&&age<p.dh+10;
-    return`<div class="cell${p.cung===0?' menh':''}${now?' now':''}" style="grid-area:${r}/${cl}"><div class="hz">${CHIH[p.z]}</div><div class="ch"><span class="pn">${cg[0]}</span><span class="cz">${CAN[p.can]} ${CHI[p.z]}</span></div><ul class="mains">${p.main.map(s=>`<li class="e-${EC[S[s.k].e]} b-${s.b}">${S[s.k].n}<i>${s.b}</i>${s.hoa?`<em>${s.hoa}</em>`:''}</li>`).join('')}</ul><div class="aux">${p.aux.map(auxHtml).join('')}</div><div class="foot"><span>${p.dh}</span>${p.z===c.than?'<b>Thân</b>':''}${p.tuan?'<span class="tt">Tuần</span>':''}${p.triet?'<span class="tt">Triệt</span>':''}</div></div>`}).join('');
+  const N=c.nien,age=N.age;
+  const auxHtml=s=>{const a=AUX[s.k];return`<span class="e-${EC[a[1]]}${a[3]?' ring':''}">${a[0]}${s.b?`<i>${s.b}</i>`:''}${s.hoa?`<em>${s.hoa}</em>`:''}</span>`};
+  let cells=P.map(p=>{const[r,cl]=GP[p.z],cg=CUNG[p.cung],now=p.z===N.dh,isTh=p.z===N.th;
+    const good=p.aux.filter(s=>!AUX[s.k][2]),bad=p.aux.filter(s=>AUX[s.k][2]);
+    return`<div class="cell${p.cung===0?' menh':''}${now?' now':''}${isTh?' th':''}" style="grid-area:${r}/${cl}"><div class="hz">${CHIH[p.z]}</div><div class="ch"><span class="pn">${cg[0]}</span><span class="cz">${CAN[p.can]} ${CHI[p.z]}</span></div><ul class="mains">${p.main.map(s=>`<li class="e-${EC[S[s.k].e]} b-${s.b}">${S[s.k].n}<i>${s.b}</i>${s.hoa?`<em>${s.hoa}</em>`:''}</li>`).join('')}</ul><div class="ax"><div class="col">${good.map(auxHtml).join('')}</div><div class="col r">${bad.map(auxHtml).join('')}</div></div>${p.luu.length?`<div class="lu">${p.luu.map(x=>`<span${x.bad?' class="bad"':''}>L.${x.n}${x.on?` (${sname({k:x.on})})`:''}</span>`).join('')}</div>`:''}<div class="foot"><span>${p.dh}</span><span class="ts">${T.TSR[p.ts]}</span>${p.z===c.than?'<b>Thân</b>':''}${p.tuan?'<span class="tt">Tuần</span>':''}${p.triet?'<span class="tt">Triệt</span>':''}${isTh?`<span class="thn thb">Hạn ${N.Y}</span>`:`<span class="thn">${CHI[p.th]}</span>`}</div></div>`}).join('');
   const nm=o.name?esc(o.name):'Không tên';
-  cells+=`<div class="center"><div class="big">命</div><h3>${nm}</h3><dl><dt>Dương lịch</dt><dd>${String(o.d).padStart(2,'0')}/${String(o.mo).padStart(2,'0')}/${o.y}, ${String(o.hh).padStart(2,'0')}:${String(o.mi).padStart(2,'0')}</dd><dt>Âm lịch</dt><dd>${L.d}/${L.m}${L.leap?' (nhuận)':''} năm ${CAN[c.yc]} ${CHI[c.yz]}</dd><dt>Giờ sinh</dt><dd>giờ ${CHI[c.h]} <span class="han">${CHIH[c.h]}時</span></dd><dt>Âm dương</dt><dd>${c.duong?'Dương':'Âm'} ${c.nam?'Nam':'Nữ'}</dd><dt>Bản mệnh</dt><dd>${c.banMenh}</dd><dt>Cục</dt><dd>${c.cucName}</dd><dt>Mệnh chủ</dt><dd>${c.menhChu}</dd><dt>Thân chủ</dt><dd>${c.thanChu}</dd><dt>Tuổi âm</dt><dd>${age>0?age:'chưa sinh'}</dd></dl></div>`;
+  cells+=`<div class="center"><div class="big">命</div><h3>${nm}</h3><dl><dt>Dương lịch</dt><dd>${String(o.d).padStart(2,'0')}/${String(o.mo).padStart(2,'0')}/${o.y}, ${String(o.hh).padStart(2,'0')}:${String(o.mi).padStart(2,'0')}</dd><dt>Âm lịch</dt><dd>${L.d}/${L.m}${L.leap?' (nhuận)':''} năm ${CAN[c.yc]} ${CHI[c.yz]}</dd><dt>Giờ sinh</dt><dd>giờ ${CHI[c.h]} <span class="han">${CHIH[c.h]}時</span></dd><dt>Tuổi</dt><dd>${c.duong?'Dương':'Âm'} ${c.nam?'Nam':'Nữ'}</dd><dt>Bản mệnh</dt><dd>${c.banMenh}</dd><dt>Cục</dt><dd>${c.cucName}</dd><dt>Mệnh chủ</dt><dd>${c.menhChu}</dd><dt>Thân chủ</dt><dd>${c.thanChu}</dd><dt>Âm dương</dt><dd>${c.thuanLy?'Âm dương thuận lý':'Âm dương nghịch lý'}</dd><dt>Năm xem hạn</dt><dd>${CAN[N.yc]} ${CHI[N.yz]} ${N.Y}</dd><dt>Tuổi âm</dt><dd>${age>0?age:'chưa sinh'}</dd></dl></div>`;
   $('chart').innerHTML=cells;
 
   // oracle
@@ -323,14 +391,15 @@ function render(o){
 
 const KEY='tuvi.input.v1',SAMPLE={name:'Nguyễn Văn An',date:'1995-08-15',time:'10:30',gender:'nam',sample:true};
 let st=SAMPLE;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.date)st=v}catch(e){}
-$('ten').value=st.name||'';$('ngay').value=st.date;$('gio').value=st.time;$(st.gender==='nu'?'gt-nu':'gt-nam').checked=true;
+$('ten').value=st.name||'';$('nam').value=new Date().getFullYear();$('ngay').value=st.date;$('gio').value=st.time;$(st.gender==='nu'?'gt-nu':'gt-nam').checked=true;
 function go(save){
   const [y,mo,d]=($('ngay').value||'').split('-').map(Number),[hh,mi]=($('gio').value||'').split(':').map(Number);
   const msg=$('msg');
   if(!y||!mo||!d||isNaN(hh)){msg.className='note err';msg.textContent='Vui lòng nhập đủ ngày và giờ sinh.';return}
   if(y<1900||y>2099){msg.className='note err';msg.textContent='Trang hỗ trợ năm sinh từ 1900 đến 2099.';return}
   const gender=document.querySelector('input[name=gt]:checked').value,name=$('ten').value.trim();
-  render({name,y,mo,d,hh,mi,gender});
+  let yr=Number($('nam').value);if(!yr||yr<1900||yr>2100){yr=new Date().getFullYear();$('nam').value=yr}
+  render({name,y,mo,d,hh,mi,gender,yr});
   if(save){try{localStorage.setItem(KEY,JSON.stringify({name,date:$('ngay').value,time:$('gio').value,gender}))}catch(e){}}
   msg.className='note';msg.textContent=save||!st.sample?'':'Đang hiển thị lá số mẫu. Nhập thông tin của bạn rồi bấm Lập lá số.';
 }
