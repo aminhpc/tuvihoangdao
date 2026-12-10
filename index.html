@@ -50,7 +50,7 @@ button:hover{background:#e04e35}
 .ax .col{display:flex;flex-direction:column}
 .ax .col span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ax .col.r{text-align:right}
-.ax .ring{opacity:.78}
+.ax .rs{opacity:.78}
 .ax i{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}
 .ax em{font-style:normal;font-size:11px;background:var(--red);color:#fff;border-radius:3px;padding:0 3px;margin-left:3px}
 .lu{margin-top:5px;padding-top:4px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.35;color:var(--jade);display:flex;flex-wrap:wrap;gap:0 7px}
@@ -555,7 +555,7 @@ const sname=s=>s.k in S?S[s.k].n:AUX[s.k][0];
 function render(o){
   const c=T.lap(o),L=c.L,P=c.P;
   const N=c.nien,age=N.age;
-  const auxHtml=s=>{const a=AUX[s.k];return`<span class="e-${EC[a[1]]}${a[3]?' ring':''}">${a[0]}${s.b?`<i>${s.b}</i>`:''}${s.hoa?`<em>${s.hoa}</em>`:''}</span>`};
+  const auxHtml=s=>{const a=AUX[s.k];return`<span class="e-${EC[a[1]]}${a[3]?' rs':''}">${a[0]}${s.b?`<i>${s.b}</i>`:''}${s.hoa?`<em>${s.hoa}</em>`:''}</span>`};
   let cells=P.map(p=>{const[r,cl]=GP[p.z],cg=CUNG[p.cung],now=p.z===N.dh,isTh=p.z===N.th;
     const good=p.aux.filter(s=>!AUX[s.k][2]),bad=p.aux.filter(s=>AUX[s.k][2]);
     return`<div data-k="${p.cung}" class="cell${p.cung===0?' menh':''}${now?' now':''}${isTh?' th':''}" style="grid-area:${r}/${cl}"><div class="hz">${CHIH[p.z]}</div><div class="ch"><span class="pn">${cg[0]}</span><span class="cz">${CAN[p.can]} ${CHI[p.z]}</span></div><ul class="mains">${p.main.map(s=>`<li class="e-${EC[S[s.k].e]} b-${s.b}">${S[s.k].n}<i>${s.b}</i>${s.hoa?`<em>${s.hoa}</em>`:''}</li>`).join('')}</ul><div class="ax"><div class="col">${good.map(auxHtml).join('')}</div><div class="col r">${bad.map(auxHtml).join('')}</div></div>${p.luu.length?`<div class="lu">${p.luu.map(x=>`<span${x.bad?' class="bad"':''}>L.${x.n}${x.on?` (${sname({k:x.on})})`:''}</span>`).join('')}</div>`:''}<div class="foot"><span>${p.dh}</span><span class="ts">${T.TSR[p.ts]}</span>${p.z===c.than?'<b>Thân</b>':''}${p.tuan?'<span class="tt">Tuần</span>':''}${p.triet?'<span class="tt">Triệt</span>':''}${isTh?`<span class="thn thb">Hạn ${N.Y}</span>`:`<span class="thn">${CHI[p.th]}</span>`}</div></div>`}).join('');
