@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lá số Tử Vi</title>
+<meta name="claude:search" content="Trang lập lá số Tử Vi Đẩu Số: nhập họ tên, ngày giờ sinh dương lịch và giới tính, trang tự đổi sang âm lịch, an 14 chính tinh cùng các phụ tinh vào 12 cung và luận giải cơ bản. Giao diện huyền bí nền sơn mài đỏ đen, chữ Hán thư pháp, mỗi chính tinh có một hình tượng riêng như vương miện Tử Vi hay song kích Thất Sát. Còn gọi là xem tử vi, lá số tử vi online, horoscope phương Đông.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and ceremonial: a temple scroll read by candlelight
+   IDEA a lá số hand-inked in gold on a lacquered (sơn mài) board, stamped with a vermilion seal
+   PICTURE the 12-palace chart itself, beside a rotating bát quái medallion holding the Mệnh star's emblem
+   COLOUR oxblood lacquer ground, gold-leaf ink, vermilion seal red; stars coloured by ngũ hành
+   TYPE Cormorant Garamond display + Be Vietnam Pro text; LXGW WenKai TC for Hán brush characters
+   LAYOUT laptop: title and form across the top, chart 60% left, Mệnh medallion right; phone: title, medallion, form, chart scrolls sideways */
+:root{color-scheme:dark;--bg:#1a0a0c;--bg2:#24100f;--panel:#2b1412;--line:#6b4a2c;--ink:#f3e6c8;--mute:#c4ac86;--gold:#dcb769;--red:#d2402a;--jade:#7cc59b;--water:#86b2dc;--metal:#ece6da;--hfont:'LXGW WenKai TC','Noto Serif TC','Songti TC',serif;--dfont:'Cormorant Garamond',Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1200px 600px at 75% -10%,#3b1714 0,transparent 70%),radial-gradient(900px 500px at 0% 40%,#2a0f10 0,transparent 70%);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--dfont);font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,56px)}
+h2{font-size:clamp(30px,3.4vw,42px)}
+h3{font-size:24px}
+.han{font-family:var(--hfont);font-weight:700}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center}
+.seal{width:72px;height:72px;background:var(--red);color:#fbe9d6;display:grid;grid-template-columns:1fr 1fr;place-items:center;font-size:28px;line-height:1;border-radius:6px;padding:6px;box-shadow:inset 0 0 0 3px #f6d9c2,inset 0 0 0 5px var(--red)}
+.lead{color:var(--mute);margin:8px 0 0;max-width:62ch}
+form{margin-top:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:12px;align-items:end;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input[type=text],input[type=date],input[type=time]{width:100%;font:16px 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;color-scheme:dark}
+input:focus-visible,button:focus-visible,.seg label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;min-height:44px}
+.seg label{margin:0;display:grid;place-items:center;padding:0 16px;cursor:pointer;color:var(--ink);font-size:16px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--gold);color:#2a1206;font-weight:600}
+button{font:600 16px 'Be Vietnam Pro',sans-serif;min-height:44px;padding:0 22px;border-radius:6px;border:0;background:var(--red);color:#fff4e6;cursor:pointer}
+button:hover{background:#e04e35}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.err{color:#ff9c84}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(150px,auto));min-width:640px;border:2px solid var(--gold);background:var(--bg2);border-radius:4px}
+.cell{position:relative;border:1px solid var(--line);padding:8px 9px 26px;overflow:hidden;font-size:14px;line-height:1.35}
+.cell.menh{background:linear-gradient(160deg,#3c1813,var(--bg2) 70%)}
+.cell.now{box-shadow:inset 0 0 0 2px var(--jade)}
+.hz{position:absolute;right:4px;bottom:-14px;font-family:var(--hfont);font-size:64px;color:var(--gold);opacity:.09;pointer-events:none}
+.ch{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.pn{font-weight:600;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.cell.menh .pn{color:#ffd88a}
+.cz{color:var(--mute);font-size:13px;white-space:nowrap}
+.mains{list-style:none;margin:0 0 6px;padding:0;font-weight:600;font-size:15px}
+.mains li{white-space:nowrap}
+.mains i{font-style:normal;font-size:13px;font-weight:500;opacity:.8;margin-left:2px}
+.mains em,.aux em{font-style:normal;font-size:13px;background:var(--red);color:#fff;border-radius:3px;padding:0 4px;margin-left:4px;font-weight:500}
+.mains .b-H{opacity:.62}
+.aux{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:13px;color:var(--mute)}
+.aux .bad{color:#e88e7a}
+.foot{position:absolute;left:9px;right:9px;bottom:5px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.foot b{background:var(--gold);color:#2a1206;border-radius:3px;padding:0 5px;font-weight:600}
+.foot .tt{border:1px solid var(--mute);border-radius:3px;padding:0 4px}
+.e-Kim{color:var(--metal)}.e-Moc{color:var(--jade)}.e-Thuy{color:var(--water)}.e-Hoa{color:#f07257}.e-Tho{color:var(--gold)}
+.center{grid-area:2/2/4/4;position:relative;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,#3a1714,var(--bg2) 75%);overflow:hidden}
+.center .big{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hfont);font-size:200px;color:var(--gold);opacity:.06;line-height:1}
+.center h3{font-size:28px;color:var(--gold);margin-bottom:8px;position:relative}
+.center dl{display:grid;grid-template-columns:auto auto;justify-content:center;gap:2px 12px;margin:0;font-size:14px;position:relative;text-align:left}
+.center dt{color:var(--mute)}.center dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.oracle{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;overflow:hidden}
+.oracle .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.oracle .hd .han{font-size:44px;color:var(--gold);line-height:1;white-space:nowrap}
+.medal{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.medal svg{width:min(100%,300px);height:auto;aspect-ratio:1}
+.medal.two svg{width:min(50%,220px)}
+.tuong{font-family:var(--dfont);font-size:21px;line-height:1.35;color:#fbe3b0;margin:0 0 12px;font-style:italic}
+.kv{margin:0;display:grid;gap:8px}
+.kv div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+.kv dt{color:var(--gold);font-weight:600;font-size:14px}.kv dd{margin:0;font-size:15px}
+.sub{color:var(--mute);font-size:14px;margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.ring{transform-box:fill-box;transform-origin:50% 50%;animation:spin 160s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+.palaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.pc .han{grid-row:span 3;font-size:40px;color:var(--gold);writing-mode:vertical-rl;line-height:1}
+.pc h3{font-size:22px}
+.pc .st{font-size:14px;font-weight:600}
+.pc p{margin:0;font-size:15px;color:#e9d9b8}
+.stars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.sc svg{width:96px;height:96px}
+.sc h3{font-size:22px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sc h3 .han{font-size:20px;color:var(--gold)}
+.sc p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.sc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.intro{color:var(--mute);max-width:70ch;margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{max-width:80ch;margin:0 0 8px}
+.vert{position:fixed;right:max(1.2vw,6px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--hfont);font-size:30px;letter-spacing:.4em;color:var(--gold);opacity:.14;pointer-events:none}
+@media(max-width:1280px){.main{grid-template-columns:minmax(0,1fr)}.oracle{position:static;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:0 24px}.oracle .hd,.oracle .medal{grid-column:1}.oracle .body{grid-column:2;grid-row:1/span 2}.palaces{grid-template-columns:repeat(2,minmax(0,1fr))}.vert{display:none}}
+@media(max-width:900px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form .f-name{grid-column:1/-1}}
+@media(max-width:640px){.oracle{display:block}.palaces{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.seal{width:56px;height:56px;font-size:22px}.kv div{grid-template-columns:minmax(0,1fr);gap:0}form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".55" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f5f22"/></linearGradient>
+<radialGradient id="disc" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#5a2018"/><stop offset="1" stop-color="#1e0b0a"/></radialGradient>
+<radialGradient id="sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff1b8"/><stop offset=".6" stop-color="#f0a83a"/><stop offset="1" stop-color="#c0461f"/></radialGradient>
+</defs></svg>
+<div class="vert" aria-hidden="true">紫微斗數</div>
+
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+<div class="top">
+<div class="seal han" aria-hidden="true"><span>紫</span><span>微</span><span>斗</span><span>數</span></div>
+<div>
+<h1>Lá số Tử Vi Đẩu Số</h1>
+<p class="lead">Nhập ngày giờ sinh dương lịch, trang tự đổi sang âm lịch, an chính tinh và phụ tinh vào mười hai cung, rồi vẽ hình tượng ngôi sao đóng tại cung Mệnh của bạn.</p>
+</div>
+</div>
+<form id="f" autocomplete="off">
+<div class="f-name"><label for="ten">Họ và tên</label><input id="ten" type="text" maxlength="60" placeholder="Nguyễn Văn An"></div>
+<div><label for="ngay">Ngày sinh (dương lịch)</label><input id="ngay" type="date" min="1900-01-31" max="2099-12-31" required></div>
+<div><label for="gio">Giờ sinh</label><input id="gio" type="time" required></div>
+<div><label>Giới tính</label><div class="seg" role="radiogroup"><label><input type="radio" name="gt" id="gt-nam" value="nam" checked>Nam</label><label><input type="radio" name="gt" id="gt-nu" value="nu">Nữ</label></div></div>
+<div><button type="submit" id="lap">Lập lá số</button></div>
+</form>
+<p class="note" id="msg"></p>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap main">
+<div>
+<div class="scroll"><div class="chart" id="chart"></div></div>
+<div class="legend"><span>Độ sáng: M miếu, V vượng, Đ đắc, B bình, H hãm</span><span><span class="e-Kim">Kim</span> · <span class="e-Moc">Mộc</span> · <span class="e-Thuy">Thủy</span> · <span class="e-Hoa">Hỏa</span> · <span class="e-Tho">Thổ</span></span><span>Số dưới mỗi cung: tuổi bắt đầu đại hạn; viền ngọc: đại hạn hiện tại</span></div>
+</div>
+<aside class="oracle" id="oracle"></aside>
+</div>
+</main>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Luận giải mười hai cung</h2>
+<p class="intro">Mỗi cung đọc theo chính tinh đóng tại đó, độ sáng của sao và các phụ tinh đi kèm. Đây là phần luận cơ bản để tham khảo.</p>
+<div class="palaces" id="pal"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Mười bốn chính tinh và hình tượng</h2>
+<p class="intro">Mỗi chính tinh mang một hình tượng cổ: Tử Vi là bậc đế vương, Thất Sát là vị tướng cầm kích, Thái Âm là vầng trăng. Sao viền vàng là sao đóng tại cung Mệnh của lá số đang xem.</p>
+<div class="stars" id="stars"></div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>Cách tính: lịch âm theo múi giờ Việt Nam (GMT+7); sinh từ 23 giờ được tính là giờ Tý của ngày hôm sau; tháng nhuận an như tháng chính. An sao theo phép Tử Vi Đẩu Số thông dụng (Thái Thứ Lang), bảng miếu hãm thông dụng.</p>
+<p>Luận giải mang tính tham khảo và giải trí, không thay cho lời khuyên chuyên môn. Lá số mở sẵn khi vào trang là lá số mẫu.</p>
+</div>
+</footer>
+
+<script id="engine">
+var TUVI=(function(){
+const PI=Math.PI,INT=Math.floor,mod=(x,n=12)=>((x%n)+n)%n;
+function jdFromDate(dd,mm,yy){const a=INT((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;let jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-INT(y/100)+INT(y/400)-32045;if(jd<2299161)jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-32083;return jd}
+function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=PI/180;let Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;Jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;let C1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M);C1=C1-0.4068*Math.sin(Mpr*dr)+0.0161*Math.sin(dr*2*Mpr);C1=C1-0.0004*Math.sin(dr*3*Mpr);C1=C1+0.0104*Math.sin(dr*2*F)-0.0051*Math.sin(dr*(M+Mpr));C1=C1-0.0074*Math.sin(dr*(M-Mpr))+0.0004*Math.sin(dr*(2*F+M));C1=C1-0.0004*Math.sin(dr*(2*F-M))-0.0006*Math.sin(dr*(2*F+Mpr));C1=C1+0.0010*Math.sin(dr*(2*F-Mpr))+0.0005*Math.sin(dr*(2*Mpr+M));const deltat=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return Jd1+C1-deltat}
+const nmDay=(k,tz)=>INT(newMoon(k)+0.5+tz/24);
+function sunLong(jdn){const T=(jdn-2451545.0)/36525,T2=T*T,dr=PI/180,M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);DL+=(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.000290*Math.sin(dr*3*M);let L=(L0+DL)*dr;L=L-PI*2*INT(L/(PI*2));return L}
+const sunL=(d,tz)=>INT(sunLong(d-0.5-tz/24)/PI*6);
+function month11(yy,tz){const k=INT((jdFromDate(31,12,yy)-2415021)/29.530588853);let nm=nmDay(k,tz);if(sunL(nm,tz)>=9)nm=nmDay(k-1,tz);return nm}
+function leapOff(a11,tz){const k=INT((a11-2415021.076998695)/29.530588853+0.5);let last=0,i=1,arc=sunL(nmDay(k+i,tz),tz);do{last=arc;i++;arc=sunL(nmDay(k+i,tz),tz)}while(arc!=last&&i<14);return i-1}
+function s2l(dd,mm,yy,tz=7){const dn=jdFromDate(dd,mm,yy),k=INT((dn-2415021.076998695)/29.530588853);let ms=nmDay(k+1,tz);if(ms>dn)ms=nmDay(k,tz);let a11=month11(yy,tz),b11=a11,ly;if(a11>=ms){ly=yy;a11=month11(yy-1,tz)}else{ly=yy+1;b11=month11(yy+1,tz)}const ld=dn-ms+1,diff=INT((ms-a11)/29);let leap=0,lm=diff+11;if(b11-a11>365){const lo=leapOff(a11,tz);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1}}if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return{d:ld,m:lm,y:ly,leap}}
+
+const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+const CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+const CANH='甲乙丙丁戊己庚辛壬癸',CHIH='子丑寅卯辰巳午未申酉戌亥';
+const NAP=['Hải Trung Kim','Lư Trung Hỏa','Đại Lâm Mộc','Lộ Bàng Thổ','Kiếm Phong Kim','Sơn Đầu Hỏa','Giản Hạ Thủy','Thành Đầu Thổ','Bạch Lạp Kim','Dương Liễu Mộc','Tuyền Trung Thủy','Ốc Thượng Thổ','Tích Lịch Hỏa','Tùng Bách Mộc','Trường Lưu Thủy','Sa Trung Kim','Sơn Hạ Hỏa','Bình Địa Mộc','Bích Thượng Thổ','Kim Bạch Kim','Phú Đăng Hỏa','Thiên Hà Thủy','Đại Trạch Thổ','Thoa Xuyến Kim','Tang Đố Mộc','Đại Khê Thủy','Sa Trung Thổ','Thiên Thượng Hỏa','Thạch Lựu Mộc','Đại Hải Thủy'];
+const nap=(c,z)=>NAP[INT(mod(6*c-5*z,60)/2)];
+const elemOf=s=>['Kim','Mộc','Thủy','Hỏa','Thổ'].find(e=>s.endsWith(e));
+const CUC={'Thủy':2,'Mộc':3,'Kim':4,'Thổ':5,'Hỏa':6};
+const CUCN={2:'Thủy nhị cục',3:'Mộc tam cục',4:'Kim tứ cục',5:'Thổ ngũ cục',6:'Hỏa lục cục'};
+const CUNG=[['Mệnh','命','bản thân, tính cách, năng lực'],['Huynh Đệ','兄弟','anh chị em, người ngang hàng'],['Phu Thê','夫妻','vợ chồng, tình duyên'],['Tử Tức','子女','con cái, hậu vận'],['Tài Bạch','財帛','tiền bạc, cách kiếm tiền'],['Tật Ách','疾厄','sức khỏe, tai ách'],['Thiên Di','遷移','ra ngoài, xã hội, đi xa'],['Nô Bộc','奴僕','bạn bè, cộng sự, người dưới'],['Quan Lộc','官祿','công danh, sự nghiệp'],['Điền Trạch','田宅','nhà cửa, đất đai'],['Phúc Đức','福德','phúc phần, đời sống tinh thần'],['Phụ Mẫu','父母','cha mẹ, bề trên']];
+// brightness rows: Tý..Hợi
+const BR={tuvi:'BĐMBVMMĐMBVB',thienco:'ĐĐHMMVĐĐVMMH',thaiduong:'HĐVVVMMĐHHHH',vukhuc:'VMVĐMHVMVĐMH',thiendong:'VHMĐHĐHHMHHĐ',liemtrinh:'VĐVHMHVĐVHMH',thienphu:'MBMBVĐMĐMBVĐ',thaiam:'VĐHHHHHĐVMMM',thamlang:'HMĐHVHHMĐHVH',cumon:'VHVMHHVHĐMHĐ',thientuong:'VĐMHVĐVĐMHVĐ',thienluong:'VĐVVMHMĐVHMH',thatsat:'MĐMHHVMĐMHHV',phaquan:'MVHHĐHMVHHĐH'};
+const HOA=[['liemtrinh','phaquan','vukhuc','thaiduong'],['thienco','thienluong','tuvi','thaiam'],['thiendong','thienco','vanxuong','liemtrinh'],['thaiam','thiendong','thienco','cumon'],['thamlang','thaiam','huubat','thienco'],['vukhuc','thamlang','thienluong','vankhuc'],['thaiduong','vukhuc','thaiam','thiendong'],['cumon','thaiduong','vankhuc','vanxuong'],['thienluong','tuvi','thienphu','vukhuc'],['phaquan','cumon','thaiam','thamlang']];
+const HOAN=['Lộc','Quyền','Khoa','Kỵ'];
+const AUX={locton:['Lộc Tồn','Thổ',0],kinhduong:['Kình Dương','Kim',1],dala:['Đà La','Kim',1],thienkhoi:['Thiên Khôi','Hỏa',0],thienviet:['Thiên Việt','Hỏa',0],vanxuong:['Văn Xương','Kim',0],vankhuc:['Văn Khúc','Thủy',0],taphu:['Tả Phù','Thổ',0],huubat:['Hữu Bật','Thủy',0],hoatinh:['Hỏa Tinh','Hỏa',1],linhtinh:['Linh Tinh','Hỏa',1],diakhong:['Địa Không','Hỏa',1],diakiep:['Địa Kiếp','Hỏa',1],thienma:['Thiên Mã','Hỏa',0],daohoa:['Đào Hoa','Mộc',0],hongloan:['Hồng Loan','Thủy',0],thienhy:['Thiên Hỷ','Thủy',0]};
+const MENHCHU=['Tham Lang','Cự Môn','Lộc Tồn','Văn Khúc','Liêm Trinh','Vũ Khúc','Phá Quân','Vũ Khúc','Liêm Trinh','Văn Khúc','Lộc Tồn','Cự Môn'];
+const THANCHU=['Linh Tinh','Thiên Tướng','Thiên Lương','Thiên Đồng','Văn Xương','Thiên Cơ'];
+const SINH={'Mộc':'Hỏa','Hỏa':'Thổ','Thổ':'Kim','Kim':'Thủy','Thủy':'Mộc'},KHAC={'Mộc':'Thổ','Thổ':'Thủy','Thủy':'Hỏa','Hỏa':'Kim','Kim':'Mộc'};
+
+function lap(o){
+  let dt=new Date(Date.UTC(o.y,o.mo-1,o.d));if(o.hh>=23)dt=new Date(dt.getTime()+864e5);
+  const L=s2l(dt.getUTCDate(),dt.getUTCMonth()+1,dt.getUTCFullYear(),7);
+  const h=INT((o.hh+1)/2)%12,yc=mod(L.y+6,10),yz=mod(L.y+8),duong=yc%2===0,nam=o.gender!=='nu',thuan=duong===nam;
+  const menh=mod(2+L.m-1-h),than=mod(2+L.m-1+h);
+  const canDan=((yc%5)*2+2)%10,canOf=z=>(canDan+mod(z-2))%10;
+  const menhNap=nap(canOf(menh),menh),cuc=CUC[elemOf(menhNap)];
+  const P=Array.from({length:12},(_,z)=>({z,can:canOf(z),main:[],aux:[],cung:null,dh:0,tuan:false,triet:false}));
+  for(let k=0;k<12;k++)P[mod(menh-k)].cung=k;
+  // Tu Vi
+  let kk=0;while((L.d+kk)%cuc)kk++;const q=(L.d+kk)/cuc;const tv=mod(2+q-1+(kk%2?-kk:kk)),tp=mod(4-tv);
+  const put=(key,z)=>P[z].main.push({k:key,b:BR[key][z]});
+  [['tuvi',0],['thienco',-1],['thaiduong',-3],['vukhuc',-4],['thiendong',-5],['liemtrinh',-8]].forEach(([k,o2])=>put(k,mod(tv+o2)));
+  [['thienphu',0],['thaiam',1],['thamlang',2],['cumon',3],['thientuong',4],['thienluong',5],['thatsat',6],['phaquan',10]].forEach(([k,o2])=>put(k,mod(tp+o2)));
+  const lt=[2,3,5,6,5,6,8,9,11,0][yc];
+  const g=[2,6,10].includes(yz)?0:[8,0,4].includes(yz)?1:[5,9,1].includes(yz)?2:3;
+  const hoaS=[1,2,3,9][g],linhS=[3,10,10,10][g];
+  const A={locton:lt,kinhduong:mod(lt+1),dala:mod(lt-1),thienkhoi:[1,0,11,11,1,0,1,6,3,3][yc],thienviet:[7,8,9,9,7,8,7,2,5,5][yc],vanxuong:mod(10-h),vankhuc:mod(4+h),taphu:mod(4+L.m-1),huubat:mod(10-(L.m-1)),hoatinh:mod(hoaS+(thuan?h:-h)),linhtinh:mod(linhS+(thuan?-h:h)),diakhong:mod(11-h),diakiep:mod(11+h),thienma:[2,11,8,5][[8,0,4].includes(yz)?0:[5,9,1].includes(yz)?1:[2,6,10].includes(yz)?2:3],daohoa:[9,6,3,0][[8,0,4].includes(yz)?0:[5,9,1].includes(yz)?1:[2,6,10].includes(yz)?2:3],hongloan:mod(3-yz),thienhy:mod(9-yz)};
+  for(const k in A)P[A[k]].aux.push({k});
+  const hoa={};HOA[yc].forEach((s,i)=>hoa[s]=HOAN[i]);
+  P.forEach(p=>{p.main.forEach(s=>s.hoa=hoa[s.k]);p.aux.forEach(s=>s.hoa=hoa[s.k])});
+  for(let i=0;i<12;i++)P[mod(menh+(thuan?i:-i))].dh=cuc+10*i;
+  P[mod(yz-yc+10)].tuan=P[mod(yz-yc+11)].tuan=true;
+  [[8,9],[6,7],[4,5],[2,3],[0,1]][yc%5].forEach(z=>P[z].triet=true);
+  const banMenh=nap(yc,yz),e1=elemOf(banMenh),e2=elemOf(menhNap);
+  const rel=e1===e2?'Mệnh và Cục cùng hành, bình hòa, dễ phát huy sở trường.':SINH[e2]===e1?'Cục sinh Mệnh: hoàn cảnh nâng đỡ bản thân, làm việc thuận lợi.':SINH[e1]===e2?'Mệnh sinh Cục: phải bỏ nhiều tâm sức, nhưng thành quả bền.':KHAC[e2]===e1?'Cục khắc Mệnh: đời nhiều thử thách, cần bền chí mới thành.':'Mệnh khắc Cục: thường phải tự lực, vất vả trước rồi mới nên.';
+  return{o,L,h,yc,yz,duong,nam,thuan,menh,than,cuc,cucName:CUCN[cuc],menhNap,banMenh,rel,P,menhChu:MENHCHU[menh],thanChu:THANCHU[yz%6],tv,tp};
+}
+return{lap,s2l,CAN,CHI,CANH,CHIH,CUNG,AUX,BR,mod};
+})();
+</script>
+
+<script>
+{
+const T=TUVI,{CAN,CHI,CANH,CHIH,CUNG,AUX,mod}=T;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={
+tuvi:{n:'Tử Vi',h:'紫微',e:'Thổ',t:'Đế tinh',tuong:'Bậc đế vương ngự giữa Bắc Cực, đội vương miện, sáng như sao Bắc Thần mà muôn sao chầu về.',tinh:'Tự trọng, có khí chất lãnh đạo, nhân hậu, thích được tôn trọng; đôi khi cao ngạo, khó nghe lời người khác.',manh:'Tầm nhìn lớn, biết dùng người, giữ được thể diện và nguyên tắc.',yeu:'Dễ cô độc trên cao, ưa lời khen, ngại việc nhỏ.',nghe:'Quản lý, lãnh đạo, hành chính, chính trị, làm chủ doanh nghiệp.',kw:'uy quyền, che chở, giải ách'},
+thienco:{n:'Thiên Cơ',h:'天機',e:'Mộc',t:'Thiện tinh, mưu sĩ',tuong:'Vị quân sư cầm bánh xe càn khôn, xoay vần trời đất, tính trước trăm bước.',tinh:'Thông minh, nhanh nhạy, giỏi tính toán, hay suy nghĩ, thích đổi mới.',manh:'Óc phân tích, khéo tay, giỏi lập kế hoạch, thích nghi nhanh.',yeu:'Hay lo nghĩ, thiếu kiên định, dễ đổi ý.',nghe:'Tham mưu, kỹ thuật, công nghệ, nghiên cứu, cơ khí, kế hoạch.',kw:'mưu trí, linh hoạt, hay biến động'},
+thaiduong:{n:'Thái Dương',h:'太陽',e:'Hỏa',t:'Quý tinh',tuong:'Vầng mặt trời giữa trưa soi khắp muôn nơi, tượng người cha, người đàn ông và lòng quảng đại.',tinh:'Nhiệt tình, hào phóng, thẳng thắn, thích giúp người, trọng danh dự.',manh:'Năng lượng dồi dào, có sức ảnh hưởng, dễ nổi danh.',yeu:'Hay ôm việc, dễ nóng, cho đi nhiều mà quên mình; hãm địa thì vất vả hơn.',nghe:'Giáo dục, truyền thông, nhà nước, ngoại giao, năng lượng.',kw:'danh tiếng, tỏa sáng, hào phóng'},
+vukhuc:{n:'Vũ Khúc',h:'武曲',e:'Kim',t:'Tài tinh',tuong:'Thanh kiếm vàng dựng trên núi tiền cổ, vị võ quan canh giữ kho bạc.',tinh:'Cương nghị, quyết đoán, thực tế, tập trung vào mục tiêu và tiền bạc.',manh:'Giỏi quản lý tài chính, bền bỉ, kỷ luật.',yeu:'Cứng nhắc, ít bộc lộ tình cảm, dễ cô đơn trong hôn nhân.',nghe:'Tài chính, ngân hàng, kinh doanh, kim khí, quân đội.',kw:'tiền tài, cương quyết'},
+thiendong:{n:'Thiên Đồng',h:'天同',e:'Thủy',t:'Phúc tinh',tuong:'Đóa sen nở trên mặt nước tĩnh, đứa trẻ hồn nhiên được trời ban phúc.',tinh:'Ôn hòa, vui vẻ, dễ gần, giàu tình cảm, thích hưởng thụ.',manh:'Hòa đồng, có phúc, gặp khó thường có người giúp.',yeu:'Thiếu ý chí phấn đấu, hay ỷ lại, dễ an phận.',nghe:'Dịch vụ, nghệ thuật, phúc lợi, ẩm thực, chăm sóc.',kw:'phúc hậu, an nhàn'},
+liemtrinh:{n:'Liêm Trinh',h:'廉貞',e:'Hỏa',t:'Tù tinh',tuong:'Ngọn lửa đặt trên cán cân công lý: đam mê mãnh liệt được kiềm giữ bằng kỷ cương.',tinh:'Cá tính mạnh, liêm chính khi đắc địa, đa tình, nóng nảy, có sức hút.',manh:'Nguyên tắc, quyết liệt, giỏi trong môi trường kỷ luật.',yeu:'Dễ dính thị phi, kiện tụng, tình cảm phức tạp khi hãm.',nghe:'Luật, công an, quân đội, chính trị, kỹ thuật điện.',kw:'kỷ cương, đam mê, dễ thị phi'},
+thienphu:{n:'Thiên Phủ',h:'天府',e:'Thổ',t:'Lệnh tinh, kho trời',tuong:'Kho lẫm dưới mái ngói cong chứa đầy nén vàng, vị quan giữ ngân khố của trời.',tinh:'Điềm đạm, chín chắn, khéo léo, biết giữ gìn, thích ổn định.',manh:'Biết tích lũy, quản lý tốt, đáng tin cậy.',yeu:'Bảo thủ, thận trọng quá mức, ưa hưởng thụ.',nghe:'Quản trị, kế toán, ngân hàng, bất động sản, hành chính.',kw:'tích lũy, vững bền'},
+thaiam:{n:'Thái Âm',h:'太陰',e:'Thủy',t:'Phú tinh',tuong:'Vầng trăng khuyết trên mặt nước đêm, tượng người mẹ, sự dịu dàng và của cải tích tụ âm thầm.',tinh:'Nhẹ nhàng, tinh tế, giàu cảm xúc, có thẩm mỹ, kín đáo.',manh:'Trực giác tốt, giữ của, khéo trong quan hệ.',yeu:'Đa sầu, nhạy cảm, hay do dự; hãm địa thì kém sáng.',nghe:'Bất động sản, tài chính, nghệ thuật, thiết kế, chăm sóc.',kw:'giàu có, dịu dàng, nhà đất'},
+thamlang:{n:'Tham Lang',h:'貪狼',e:'Mộc',t:'Đào hoa tinh',tuong:'Con sói đứng dưới cành hoa đào: dục vọng, tài năng muôn mặt và sức quyến rũ.',tinh:'Đa tài, giao thiệp rộng, ham muốn lớn, thích hưởng thụ và khám phá.',manh:'Tháo vát, giỏi ứng biến, có duyên ăn nói.',yeu:'Tham vọng quá đà, ham vui, tình cảm phức tạp.',nghe:'Kinh doanh, giải trí, nghệ thuật, ngoại giao, ẩm thực.',kw:'ham muốn, đa tài, đào hoa'},
+cumon:{n:'Cự Môn',h:'巨門',e:'Thủy',t:'Ám tinh',tuong:'Cánh cổng lớn khép hờ trong bóng tối, cái miệng nói lời phải trái.',tinh:'Sắc sảo, đa nghi, giỏi ăn nói, hay tranh luận, thích đào sâu sự việc.',manh:'Khẩu tài, phân tích, nghiên cứu, phản biện.',yeu:'Dễ vướng thị phi, khẩu thiệt, đa nghi.',nghe:'Luật sư, giảng dạy, truyền thông, tư vấn, nghiên cứu.',kw:'khẩu tài, dễ thị phi'},
+thientuong:{n:'Thiên Tướng',h:'天相',e:'Thủy',t:'Ấn tinh',tuong:'Chiếc ấn ngọc của tể tướng: giữ lời, giữ phép, phò tá người trên.',tinh:'Đoan chính, tử tế, trọng công bằng, thích giúp đỡ, chỉn chu bề ngoài.',manh:'Đáng tin, phối hợp giỏi, có quý nhân.',yeu:'Dễ bị ảnh hưởng, thiếu quyết đoán, ngại va chạm.',nghe:'Hành chính, nhân sự, thư ký, tư vấn, ngoại giao.',kw:'ấn tín, phò trợ, công bằng'},
+thienluong:{n:'Thiên Lương',h:'天梁',e:'Mộc',t:'Ấm tinh, thọ tinh',tuong:'Bậc lão trượng mang bầu hồ lô thuốc, che chở như cây cổ thụ, giải nạn cứu người.',tinh:'Chín chắn, nghĩa hiệp, thích che chở, phong thái người lớn, đôi khi gia trưởng.',manh:'Giải ách, gặp dữ hóa lành, được tín nhiệm.',yeu:'Hay dạy đời, cô độc, thích làm thầy.',nghe:'Y dược, giáo dục, bảo hiểm, pháp lý, tôn giáo.',kw:'che chở, giải ách, sống thọ'},
+thatsat:{n:'Thất Sát',h:'七殺',e:'Kim',t:'Tướng tinh',tuong:'Vị đại tướng cầm song kích trấn biên ải dưới bảy ngôi sao Bắc Đẩu, mang khí hổ: một mình xông pha, quyết đoán sinh sát.',tinh:'Dũng mãnh, độc lập, quyết đoán, nóng tính, không chịu khuất phục.',manh:'Dám nghĩ dám làm, chịu áp lực tốt, thành công sau gian khổ.',yeu:'Nóng vội, cô độc, đời nhiều thăng trầm.',nghe:'Quân đội, công an, khởi nghiệp, phẫu thuật, thể thao, kỹ thuật.',kw:'xông pha, uy dũng'},
+phaquan:{n:'Phá Quân',h:'破軍',e:'Thủy',t:'Hao tinh, tiên phong',tuong:'Lá cờ rách tung bay trước đoàn quân tiên phong giữa sóng dữ: phá cũ để dựng mới.',tinh:'Thích cải cách, mạo hiểm, không theo khuôn phép, thẳng thắn, khó đoán.',manh:'Mở đường, đổi mới, dám làm lại từ đầu.',yeu:'Hao tán, bốc đồng, quan hệ dễ đổ vỡ.',nghe:'Khởi nghiệp, quân sự, vận tải, xây dựng, sáng tạo.',kw:'phá cũ, biến động'}
+};
+const ORDER=['tuvi','thienco','thaiduong','vukhuc','thiendong','liemtrinh','thienphu','thaiam','thamlang','cumon','thientuong','thienluong','thatsat','phaquan'];
+const EC={'Kim':'Kim','Mộc':'Moc','Thủy':'Thuy','Hỏa':'Hoa','Thổ':'Tho'};
+const BW={M:'miếu',V:'vượng',Đ:'đắc',B:'bình',H:'hãm'};
+const AUXN={locton:'thêm lộc, giữ của',kinhduong:'nóng nảy, dễ va chạm',dala:'chậm trễ, vướng víu',thienkhoi:'có quý nhân nâng đỡ',thienviet:'có quý nhân nâng đỡ',vanxuong:'thông minh, giỏi chữ nghĩa',vankhuc:'khéo léo, có tài văn nghệ',taphu:'được trợ lực',huubat:'được trợ lực',hoatinh:'bộc phát, nóng vội',linhtinh:'âm ỉ, bất ngờ',diakhong:'dễ hao tán, ý tưởng lạ',diakiep:'dễ hao tán, trắc trở',thienma:'hay di chuyển, bôn ba',daohoa:'có duyên, đào hoa',hongloan:'duyên lành, hỷ sự',thienhy:'vui vẻ, hỷ sự'};
+const HOAT={Lộc:'Hóa Lộc mang thêm tài lộc',Quyền:'Hóa Quyền tăng uy quyền',Khoa:'Hóa Khoa thêm danh tiếng',Kỵ:'Hóa Kỵ báo trắc trở, phiền muộn'};
+const POS=[[4,1],[4,2],[4,3],[3,4],[2,4],[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[4,4]];
+// grid pos by chi: Tý(4,3) Sửu(4,2) Dần(4,1) Mão(3,1) Thìn(2,1) Tỵ(1,1) Ngọ(1,2) Mùi(1,3) Thân(1,4) Dậu(2,4) Tuất(3,4) Hợi(4,4)
+const GP=[[4,3],[4,2],[4,1],[3,1],[2,1],[1,1],[1,2],[1,3],[1,4],[2,4],[3,4],[4,4]];
+
+/* ---------- emblems ---------- */
+const G='url(#gd)',R='var(--red)',J='var(--jade)',D='#1e0b0a';
+const rot=(n,f)=>Array.from({length:n},(_,i)=>f(i,360/n*i)).join('');
+const FIG={
+tuvi:`${rot(12,(i,a)=>`<line x1="100" y1="${i%2?52:48}" x2="100" y2="40" stroke="${G}" stroke-width="1.6" transform="rotate(${a} 100 64)"/>`)}<path d="M100 50L104 60L114 64L104 68L100 78L96 68L86 64L96 60Z" fill="${G}"/><path d="M62 138L58 96L80 116L100 86L120 116L142 96L138 138Z" fill="${G}"/><path d="M100 86L120 116L142 96L138 138L100 138Z" fill="#000" opacity=".22"/><circle cx="58" cy="94" r="4" fill="${G}"/><circle cx="142" cy="94" r="4" fill="${G}"/><circle cx="100" cy="84" r="4.5" fill="${G}"/><rect x="54" y="136" width="92" height="12" rx="2" fill="${G}"/><circle cx="100" cy="122" r="7" fill="${R}"/><circle cx="78" cy="128" r="4" fill="${J}"/><circle cx="122" cy="128" r="4" fill="${J}"/>`,
+thienco:`<line x1="100" y1="50" x2="100" y2="142" stroke="${G}" stroke-width="2.5"/><circle cx="100" cy="98" r="40" fill="none" stroke="${G}" stroke-width="3.5"/><ellipse cx="100" cy="98" rx="40" ry="13" transform="rotate(-25 100 98)" fill="none" stroke="${G}" stroke-width="2"/><ellipse cx="100" cy="98" rx="13" ry="40" transform="rotate(-25 100 98)" fill="none" stroke="${G}" stroke-width="2" opacity=".7"/><circle cx="100" cy="98" r="22" fill="none" stroke="${R}" stroke-width="2.5"/>${rot(8,(i,a)=>`<line x1="100" y1="90" x2="100" y2="76" stroke="${G}" stroke-width="2" transform="rotate(${a} 100 98)"/>`)}<circle cx="100" cy="98" r="7" fill="${R}"/><path d="M80 152L120 152L112 140L88 140Z" fill="${G}"/>`,
+thaiduong:`${rot(16,(i,a)=>`<path d="M100 ${i%2?52:44}L105 70L95 70Z" fill="${i%2?R:G}" transform="rotate(${a} 100 100)"/>`)}<circle cx="100" cy="100" r="28" fill="url(#sun)"/><circle cx="100" cy="100" r="20" fill="none" stroke="#fff3c4" stroke-width="1" opacity=".6"/>`,
+vukhuc:`<circle cx="64" cy="134" r="15" fill="${G}"/><rect x="59" y="129" width="10" height="10" fill="${D}"/><circle cx="136" cy="134" r="15" fill="${G}"/><rect x="131" y="129" width="10" height="10" fill="${D}"/><circle cx="74" cy="112" r="10" fill="${G}" opacity=".85"/><rect x="71" y="109" width="6" height="6" fill="${D}"/><path d="M100 46L107 58L107 116L93 116L93 58Z" fill="${G}"/><path d="M100 46L107 58L107 116L100 116Z" fill="#000" opacity=".22"/><line x1="100" y1="62" x2="100" y2="112" stroke="${R}" stroke-width="1.5"/><rect x="78" y="116" width="44" height="7" rx="3" fill="${G}"/><rect x="96" y="123" width="8" height="20" fill="${R}"/><circle cx="100" cy="147" r="5" fill="${G}"/>`,
+thiendong:`<path d="M52 142Q64 134 76 142T100 142T124 142T148 142" fill="none" stroke="${G}" stroke-width="2"/><path d="M60 151Q72 143 84 151T108 151T132 151T144 149" fill="none" stroke="${G}" stroke-width="1.5" opacity=".6"/>${[-66,66,-40,40].map(a=>`<ellipse cx="100" cy="100" rx="12" ry="30" transform="rotate(${a} 100 132)" fill="${R}" opacity=".9"/>`).join('')}${[-20,20].map(a=>`<ellipse cx="100" cy="98" rx="13" ry="33" transform="rotate(${a} 100 132)" fill="${G}" opacity=".9"/>`).join('')}<ellipse cx="100" cy="96" rx="13" ry="36" fill="${G}"/><ellipse cx="104" cy="96" rx="6" ry="30" fill="#000" opacity=".15"/><path d="M84 132Q100 120 116 132Z" fill="${J}"/>`,
+liemtrinh:`<path d="M100 44C112 56 110 66 105 72L95 72C90 66 88 56 100 44Z" fill="${R}"/><path d="M100 56C105 62 104 67 102 72L98 72C96 67 95 62 100 56Z" fill="#ffd77a"/><rect x="97" y="72" width="6" height="64" fill="${G}"/><rect x="60" y="78" width="80" height="5" rx="2" fill="${G}"/><path d="M64 83L54 114M64 83L74 114M136 83L126 114M136 83L146 114" stroke="${G}" stroke-width="1.2"/><path d="M50 114Q64 128 78 114Z" fill="${G}"/><path d="M122 114Q136 128 150 114Z" fill="${G}"/><path d="M78 148L122 148L114 136L86 136Z" fill="${G}"/><path d="M100 136L114 136L122 148L100 148Z" fill="#000" opacity=".22"/>`,
+thienphu:`<rect x="66" y="92" width="68" height="44" fill="${G}"/><rect x="100" y="92" width="34" height="44" fill="#000" opacity=".2"/><path d="M48 90Q100 58 152 90L144 95Q100 74 56 95Z" fill="${R}"/><circle cx="48" cy="87" r="4" fill="${R}"/><circle cx="152" cy="87" r="4" fill="${R}"/><rect x="96" y="62" width="8" height="8" fill="${G}" transform="rotate(45 100 66)"/><rect x="89" y="104" width="22" height="32" rx="2" fill="${D}"/><circle cx="96" cy="120" r="1.6" fill="${G}"/><circle cx="104" cy="120" r="1.6" fill="${G}"/><path d="M60 152Q62 140 72 142Q80 134 88 142Q98 140 100 152Z" fill="${G}"/><path d="M100 152Q102 140 112 142Q120 134 128 142Q138 140 140 152Z" fill="${G}"/><path d="M80 152Q82 140 92 142Q100 134 108 142Q118 140 120 152Z" fill="#ffe7a3"/>`,
+thaiam:`${[[62,62,1.6],[140,70,1.2],[128,52,1.8],[70,150,1.2],[146,118,1.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe7a3"/>`).join('')}<path d="M114 54A38 38 0 1 0 114 130A44 44 0 0 1 114 54Z" fill="${G}"/><path d="M52 142Q64 134 76 142T100 142T124 142T148 142" fill="none" stroke="var(--water)" stroke-width="2"/><path d="M62 151Q74 143 86 151T110 151T134 151" fill="none" stroke="var(--water)" stroke-width="1.5" opacity=".6"/><path d="M118 120Q118 108 130 110Q134 100 146 106Q156 106 154 120Z" fill="${R}" opacity=".9"/>`,
+thamlang:`<path d="M100 142L82 124L70 100L64 62L86 82L100 78L114 82L136 62L130 100L118 124Z" fill="${G}"/><path d="M100 78L114 82L136 62L130 100L118 124L100 142Z" fill="#000" opacity=".2"/><path d="M68 70L82 84L72 92Z" fill="${R}"/><path d="M132 70L118 84L128 92Z" fill="${R}"/><path d="M78 98L94 102L83 107Z" fill="${R}"/><path d="M122 98L106 102L117 107Z" fill="${R}"/><path d="M92 120L108 120L100 130Z" fill="${D}"/>${[[144,134,6],[58,138,4.5]].map(([x,y,r])=>rot(5,(i,a)=>`<circle cx="${x}" cy="${y-r}" r="${r}" fill="#f29aa0" transform="rotate(${a} ${x} ${y})"/>`)+`<circle cx="${x}" cy="${y}" r="${r*.55}" fill="${G}"/>`).join('')}`,
+cumon:`<path d="M48 66Q100 52 152 66L148 75Q100 63 52 75Z" fill="${R}"/><rect x="62" y="82" width="76" height="6" fill="${G}"/><rect x="92" y="74" width="16" height="8" fill="${R}"/><rect x="66" y="74" width="10" height="74" fill="${G}"/><rect x="124" y="74" width="10" height="74" fill="${G}"/><rect x="80" y="94" width="18" height="54" fill="${G}" opacity=".85"/><rect x="102" y="94" width="18" height="54" fill="${G}" opacity=".6"/><rect x="98" y="94" width="4" height="54" fill="#000"/>${[0,1,2,3].map(r=>[86,92,108,114].map(x=>`<circle cx="${x}" cy="${104+r*12}" r="1.5" fill="${D}"/>`).join('')).join('')}<rect x="56" y="148" width="88" height="5" fill="${G}"/>`,
+thientuong:`<path d="M116 86Q140 92 136 122" fill="none" stroke="${R}" stroke-width="2"/><path d="M132 120L140 120L142 136L130 136Z" fill="${R}"/><path d="M82 98Q82 72 100 68Q118 72 118 98Z" fill="${G}"/><circle cx="100" cy="84" r="5" fill="${D}"/><rect x="68" y="98" width="64" height="42" rx="3" fill="${G}"/><rect x="100" y="98" width="32" height="42" fill="#000" opacity=".18"/><rect x="64" y="140" width="72" height="9" fill="${R}"/><text x="100" y="131" text-anchor="middle" font-family="var(--hfont)" font-size="30" font-weight="700" fill="${R}">印</text>`,
+thienluong:`<path d="M54 150Q64 138 78 146Q88 136 100 146Q112 136 124 146Q138 138 146 150" fill="none" stroke="${G}" stroke-width="2"/><rect x="98" y="56" width="4" height="12" fill="${J}"/><path d="M102 60Q118 50 124 60Q114 66 102 62Z" fill="${J}"/><circle cx="100" cy="84" r="16" fill="${G}"/><rect x="94" y="96" width="12" height="10" fill="${G}"/><circle cx="100" cy="120" r="26" fill="${G}"/><path d="M100 94A26 26 0 0 1 100 146A30 30 0 0 0 100 94Z" fill="#000" opacity=".2"/><ellipse cx="88" cy="112" rx="5" ry="10" fill="#fff" opacity=".28"/><path d="M88 100L112 100L118 118L106 106L100 104L94 106L82 118Z" fill="${R}"/>`,
+thatsat:`<g transform="rotate(38 100 100)"><rect x="98" y="52" width="4" height="100" fill="${G}"/><path d="M100 30L106 52L94 52Z" fill="${G}"/><path d="M102 56Q124 60 122 82Q114 70 102 72Z" fill="${R}"/><rect x="95" y="52" width="10" height="4" fill="${R}"/></g><g transform="rotate(-38 100 100)"><rect x="98" y="52" width="4" height="100" fill="${G}"/><path d="M100 30L106 52L94 52Z" fill="${G}"/><path d="M98 56Q76 60 78 82Q86 70 98 72Z" fill="${R}"/><rect x="95" y="52" width="10" height="4" fill="${R}"/></g><circle cx="100" cy="108" r="22" fill="${D}" stroke="${G}" stroke-width="2.5"/><path d="M84 100L90 103L96 104L102 103L113 101L114 111L103 112Z" fill="none" stroke="${G}" stroke-width=".8"/>${[[84,100],[90,103],[96,104],[102,103],[113,101],[114,111],[103,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#ffe7a3"/>`).join('')}`,
+phaquan:`<path d="M48 142Q60 128 72 142T96 142T120 142T144 142" fill="none" stroke="var(--water)" stroke-width="2.5"/><path d="M56 152Q68 140 80 152T104 152T128 152" fill="none" stroke="var(--water)" stroke-width="1.5" opacity=".6"/><rect x="68" y="48" width="4" height="100" fill="${G}"/><path d="M70 34L75 48L65 48Z" fill="${G}"/><path d="M72 52L142 58L132 70L146 80L130 88L144 100L72 98Z" fill="${R}"/><path d="M72 52L142 58L132 70L72 72Z" fill="#fff" opacity=".1"/><path d="M104 56L96 72L108 76L98 96" fill="none" stroke="#ffe7a3" stroke-width="2.5"/>`,
+vo:`<circle cx="100" cy="100" r="36" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="100" cy="100" r="22" fill="none" stroke="${R}" stroke-width="2"/><text x="100" y="112" text-anchor="middle" font-family="var(--hfont)" font-size="34" font-weight="700" fill="${G}">空</text>`
+};
+const TRI=['111','110','101','100','011','010','001','000'];
+const RING=`<g class="ring">${rot(28,(i,a)=>`<line x1="100" y1="5" x2="100" y2="${i%7?10:13}" stroke="${G}" stroke-width="1.2" transform="rotate(${a} 100 100)"/>`)}${TRI.map((t,i)=>`<g transform="rotate(${i*45} 100 100)">${[...t].map((b,j)=>{const y=18+j*5;return b==='1'?`<rect x="91" y="${y}" width="18" height="2.6" fill="${G}"/>`:`<rect x="91" y="${y}" width="7.5" height="2.6" fill="${G}"/><rect x="101.5" y="${y}" width="7.5" height="2.6" fill="${G}"/>`}).join('')}</g>`).join('')}</g>`;
+const emblem=(k,ring=true)=>`<svg viewBox="0 0 200 200" role="img" aria-label="Hình tượng ${k==='vo'?'vô chính diệu':S[k].n}"><circle cx="100" cy="100" r="97" fill="url(#disc)" stroke="${G}" stroke-width="2"/>${ring?RING:''}<circle cx="100" cy="100" r="${ring?66:84}" fill="none" stroke="${G}" stroke-width="1" opacity=".7"/>${FIG[k]}</svg>`;
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+function render(o){
+  const c=T.lap(o),L=c.L,P=c.P;
+  const today=new Date(),tl=T.s2l(today.getDate(),today.getMonth()+1,today.getFullYear()),age=tl.y-L.y+1;
+  const sname=s=>s.k in S?S[s.k].n:AUX[s.k][0];
+  const auxHtml=s=>{const a=AUX[s.k];return`<span class="${a[2]?'bad':'e-'+EC[a[1]]}">${a[0]}${s.hoa?`<em>${s.hoa}</em>`:''}</span>`};
+  let cells=P.map(p=>{const[r,cl]=GP[p.z],cg=CUNG[p.cung],now=age>=p.dh&&age<p.dh+10;
+    return`<div class="cell${p.cung===0?' menh':''}${now?' now':''}" style="grid-area:${r}/${cl}"><div class="hz">${CHIH[p.z]}</div><div class="ch"><span class="pn">${cg[0]}</span><span class="cz">${CAN[p.can]} ${CHI[p.z]}</span></div><ul class="mains">${p.main.map(s=>`<li class="e-${EC[S[s.k].e]} b-${s.b}">${S[s.k].n}<i>${s.b}</i>${s.hoa?`<em>${s.hoa}</em>`:''}</li>`).join('')}</ul><div class="aux">${p.aux.map(auxHtml).join('')}</div><div class="foot"><span>${p.dh}</span>${p.z===c.than?'<b>Thân</b>':''}${p.tuan?'<span class="tt">Tuần</span>':''}${p.triet?'<span class="tt">Triệt</span>':''}</div></div>`}).join('');
+  const nm=o.name?esc(o.name):'Không tên';
+  cells+=`<div class="center"><div class="big">命</div><h3>${nm}</h3><dl><dt>Dương lịch</dt><dd>${String(o.d).padStart(2,'0')}/${String(o.mo).padStart(2,'0')}/${o.y}, ${String(o.hh).padStart(2,'0')}:${String(o.mi).padStart(2,'0')}</dd><dt>Âm lịch</dt><dd>${L.d}/${L.m}${L.leap?' (nhuận)':''} năm ${CAN[c.yc]} ${CHI[c.yz]}</dd><dt>Giờ sinh</dt><dd>giờ ${CHI[c.h]} <span class="han">${CHIH[c.h]}時</span></dd><dt>Âm dương</dt><dd>${c.duong?'Dương':'Âm'} ${c.nam?'Nam':'Nữ'}</dd><dt>Bản mệnh</dt><dd>${c.banMenh}</dd><dt>Cục</dt><dd>${c.cucName}</dd><dt>Mệnh chủ</dt><dd>${c.menhChu}</dd><dt>Thân chủ</dt><dd>${c.thanChu}</dd><dt>Tuổi âm</dt><dd>${age>0?age:'chưa sinh'}</dd></dl></div>`;
+  $('chart').innerHTML=cells;
+
+  // oracle
+  const mp=P[c.menh],borrowed=mp.main.length===0,src=borrowed?P[mod(c.menh+6)]:mp,keys=src.main.map(s=>s.k);
+  const two=keys.length>1,info=keys.map(k=>S[k]);
+  const thanCung=CUNG[P[c.than].cung][0];
+  const brTxt=src.main.map(s=>`${S[s.k].n} ${BW[s.b]} địa`).join(', ');
+  const brNote=src.main.some(s=>s.b==='H')?'Sao hãm địa: mặt trái của tính cách dễ lộ, cần rèn sự điềm tĩnh và chọn môi trường phù hợp.':src.main.every(s=>'MV'.includes(s.b))?'Sao sáng ở thế miếu vượng: những phẩm chất tốt được phát huy mạnh.':'Sao ở thế trung bình: tốt xấu tùy nỗ lực và vận hạn.';
+  const join=f=>info.map(f).join(' ');
+  $('oracle').innerHTML=`<div class="hd"><h2 style="font-size:30px">Mệnh ${borrowed?'vô chính diệu':info.map(i=>i.n).join(', ')}</h2><span class="han">${borrowed?'命空':info.map(i=>i.h).join('')}</span></div><div class="medal${two?' two':''}">${borrowed?emblem('vo')+'':''}${keys.map(k=>emblem(k)).join('')}</div><div class="body">${borrowed?`<p class="tuong">Cung Mệnh không có chính tinh, như tấm gương trống: mượn sao ở cung Thiên Di đối diện (${info.map(i=>i.n).join(', ')}) để luận, tính cách linh hoạt, dễ thay đổi theo hoàn cảnh.</p>`:''}<p class="tuong">${join(i=>i.tuong)}</p><dl class="kv"><div><dt>Tính cách</dt><dd>${join(i=>i.tinh)}</dd></div><div><dt>Sở trường</dt><dd>${join(i=>i.manh)}</dd></div><div><dt>Cần lưu ý</dt><dd>${join(i=>i.yeu)}</dd></div><div><dt>Nghề hợp</dt><dd>${join(i=>i.nghe)}</dd></div><div><dt>Độ sáng</dt><dd>${brTxt}. ${brNote}</dd></div></dl><p class="sub">Thân cư ${thanCung}${c.than===c.menh?' (Mệnh Thân đồng cung: sống đúng với bản chất, ít thay đổi)':''}. Bản mệnh ${c.banMenh}, ${c.cucName}. ${c.rel}</p></div>`;
+
+  // palaces
+  $('pal').innerHTML=CUNG.map((cg,k)=>{const p=P[mod(c.menh-k)],vo=p.main.length===0,ms=vo?P[mod(p.z+6)].main:p.main;
+    const list=ms.map(s=>`${S[s.k].n} (${BW[s.b]})`).join(', ');
+    let t=vo?`Vô chính diệu, mượn ${list} ở cung đối diện; chủ về ${ms.map(s=>S[s.k].kw).join('; ')}, tính chất kém ổn định hơn.`:`Có ${list}, chủ về ${ms.map(s=>S[s.k].kw).join('; ')}.`;
+    t+=ms.some(s=>s.b==='H')?' Sao hãm, nên thận trọng với mặt trái.':ms.every(s=>'MV'.includes(s.b))?' Sao sáng, phần này của đời sống thuận lợi.':'';
+    const notes=[...new Set(p.aux.filter(s=>AUXN[s.k]).map(s=>`${AUX[s.k][0]} ${AUXN[s.k]}`))];
+    const hs=[...p.main,...p.aux].filter(s=>s.hoa).map(s=>HOAT[s.hoa]);
+    if(notes.length)t+=` Gặp ${notes.join('; ')}.`;
+    if(hs.length)t+=` ${hs.join('; ')}.`;
+    if(p.tuan||p.triet)t+=` Có ${[p.tuan&&'Tuần',p.triet&&'Triệt'].filter(Boolean).join(' và ')} án ngữ, tốt xấu đều giảm bớt.`;
+    if(p.z===c.than&&k!==0)t+=' Thân cư tại đây: về sau đời người hướng nhiều vào việc của cung này.';
+    return`<article class="pc"><div class="han">${cg[1]}</div><h3>${cg[0]} <span class="cz">· ${CHI[p.z]}, đại hạn ${p.dh}</span></h3><div class="st">${vo?'Vô chính diệu':p.main.map(s=>`<span class="e-${EC[S[s.k].e]}">${S[s.k].n}</span>`).join(', ')}</div><p><span style="color:var(--mute)">${cg[2][0].toUpperCase()+cg[2].slice(1)}.</span> ${t}</p></article>`}).join('');
+
+  // gallery
+  $('stars').innerHTML=ORDER.map(k=>{const s=S[k];return`<article class="sc${keys.includes(k)?' on':''}">${emblem(k,false)}<div><h3>${s.n}<span class="han">${s.h}</span></h3><p><span class="e-${EC[s.e]}">${s.e}</span> · ${s.t}</p><p>${s.tuong}</p></div></article>`}).join('');
+}
+
+const KEY='tuvi.input.v1',SAMPLE={name:'Nguyễn Văn An',date:'1995-08-15',time:'10:30',gender:'nam',sample:true};
+let st=SAMPLE;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.date)st=v}catch(e){}
+$('ten').value=st.name||'';$('ngay').value=st.date;$('gio').value=st.time;$(st.gender==='nu'?'gt-nu':'gt-nam').checked=true;
+function go(save){
+  const [y,mo,d]=($('ngay').value||'').split('-').map(Number),[hh,mi]=($('gio').value||'').split(':').map(Number);
+  const msg=$('msg');
+  if(!y||!mo||!d||isNaN(hh)){msg.className='note err';msg.textContent='Vui lòng nhập đủ ngày và giờ sinh.';return}
+  if(y<1900||y>2099){msg.className='note err';msg.textContent='Trang hỗ trợ năm sinh từ 1900 đến 2099.';return}
+  const gender=document.querySelector('input[name=gt]:checked').value,name=$('ten').value.trim();
+  render({name,y,mo,d,hh,mi,gender});
+  if(save){try{localStorage.setItem(KEY,JSON.stringify({name,date:$('ngay').value,time:$('gio').value,gender}))}catch(e){}}
+  msg.className='note';msg.textContent=save||!st.sample?'':'Đang hiển thị lá số mẫu. Nhập thông tin của bạn rồi bấm Lập lá số.';
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();go(true);if(innerWidth<1280)$('chart').scrollIntoView({behavior:'smooth',block:'start'})});
+go(false);
+}
+</script>
+</body>
+</html>
