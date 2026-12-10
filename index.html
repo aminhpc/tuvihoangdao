@@ -196,7 +196,7 @@ footer p{max-width:80ch;margin:0 0 8px}
 <section class="band" style="padding-top:0">
 <div class="wrap">
 <h2>Luận giải mười hai cung</h2>
-<p class="intro">Mỗi cung được luận theo chính tinh và độ sáng, phụ tinh đóng tại cung, Tứ Hóa, các bộ sao, tam phương tứ chính, Tuần Triệt và vận hạn. Mỗi cung có điểm trên thang 10 (số nhỏ cạnh tên cung trên lá số). Bấm vào một cung (ở biểu đồ, thẻ cung hoặc ngay trên lá số) để mở bài luận chi tiết và bảng cộng trừ điểm.</p>
+<p class="intro">Mỗi cung được luận theo chính tinh và độ sáng, phụ tinh đóng tại cung, Tứ Hóa, các bộ sao, tam phương tứ chính, Tuần Triệt và vận hạn. Mỗi cung có điểm trên thang 100 (số nhỏ cạnh tên cung trên lá số). Bấm vào một cung (ở biểu đồ, thẻ cung hoặc ngay trên lá số) để mở bài luận chi tiết và bảng cộng trừ điểm.</p>
 <div class="ov" id="ov" aria-label="Điểm mười hai cung"></div>
 <div class="palaces" id="pal"></div>
 </div>
@@ -467,13 +467,13 @@ function palScore(c,z,bd){const P=c.P,p=P[z];let s=0;const add=(g,n,v)=>{s+=v;if
     [...P[zz].main,...P[zz].aux].forEach(x=>{let v=CATW[x.k]||0;if(SATW[x.k])v=-SATW[x.k]*(x.b==='Đ'?.5:1);if(v)add(g,sname(x)+(SATW[x.k]&&x.b==='Đ'?' (đắc địa)':''),v*w);if(x.hoa)add(g,`Hóa ${x.hoa} (${sname(x)})`,HOAW[x.hoa]*w)})});
   if(p.tuan||p.triet){const v=-s*.35;s+=v;if(bd)bd.push(['Tuần Triệt',`${[p.tuan&&'Tuần',p.triet&&'Triệt'].filter(Boolean).join(', ')} làm giảm cả tốt lẫn xấu 35%`,v])}
   return s}
-const diem=s=>Math.round(Math.max(.5,Math.min(9.8,5+s*.45))*10)/10;
-const bar=(s,cls='')=>`<span class="sbar ${cls.replace('vt','k')}"><i style="width:${diem(s)*10}%"></i></span>`;
+const diem=s=>Math.round(Math.max(5,Math.min(98,50+s*4.5)));
+const bar=(s,cls='')=>`<span class="sbar ${cls.replace('vt','k')}"><i style="width:${diem(s)}%"></i></span>`;
 function scoreHtml(c,z){const bd=[],s=palScore(c,z,bd),v=verdict(s),d=diem(s);
   const groups={};bd.forEach(([g,n,val])=>{(groups[g]=groups[g]||[]).push([n,val])});
-  const fmt=x=>(x>0?'+':'')+(x*.45).toFixed(2);
+  const fmt=x=>(x>0?'+':'')+(x*4.5).toFixed(1);
   const pos=bd.filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,3).map(x=>x[1]),neg=bd.filter(x=>x[2]<0).sort((a,b)=>a[2]-b[2]).slice(0,3).map(x=>x[1]);
-  return`<div class="score"><div class="bnum ${v[2].replace('vt','k')}">${d.toFixed(1)}<small>/10</small></div><div>${bar(s,v[2])}<p><b class="${v[2]}">${v[1]}</b>. ${pos.length?`Nâng điểm nhiều nhất: ${pos.join(', ')}. `:''}${neg.length?`Kéo điểm xuống: ${neg.join(', ')}.`:''}</p></div></div><details class="bdw"><summary>Xem bảng cộng trừ điểm</summary><table class="bd">${Object.entries(groups).map(([g,a])=>`<tr><th colspan="2">${g}</th></tr>${a.map(([n,val])=>`<tr><td>${n}</td><td class="${val>0?'p':'m'}">${fmt(val)}</td></tr>`).join('')}`).join('')}<tr class="tot"><td>Điểm gốc 5, cộng trừ tổng</td><td>${d.toFixed(1)}</td></tr></table><p class="fine">Cách chấm: bắt đầu từ 5 điểm; chính tinh miếu vượng cộng, hãm trừ; cát tinh lớn (Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Hóa Lộc Quyền Khoa) cộng, sát tinh (Kình Đà, Hỏa Linh, Không Kiếp, Hóa Kỵ, Hình, Kiếp Sát...) trừ. Sao tại cung tính đủ, cung xung chiếu tính 60%, hai cung tam hợp tính 45%. Điểm giới hạn trong khoảng 0,5 đến 9,8. Đây là cách chấm tự đặt để tham khảo, không phải quy tắc cổ thư.</p></details>`}
+  return`<div class="score"><div class="bnum ${v[2].replace('vt','k')}">${d}<small>/100</small></div><div>${bar(s,v[2])}<p><b class="${v[2]}">${v[1]}</b>. ${pos.length?`Nâng điểm nhiều nhất: ${pos.join(', ')}. `:''}${neg.length?`Kéo điểm xuống: ${neg.join(', ')}.`:''}</p></div></div><details class="bdw"><summary>Xem bảng cộng trừ điểm</summary><table class="bd">${Object.entries(groups).map(([g,a])=>`<tr><th colspan="2">${g}</th></tr>${a.map(([n,val])=>`<tr><td>${n}</td><td class="${val>0?'p':'m'}">${fmt(val)}</td></tr>`).join('')}`).join('')}<tr class="tot"><td>Điểm gốc 50, sau khi cộng trừ</td><td>${d}</td></tr></table><p class="fine">Cách chấm: bắt đầu từ 50 điểm; chính tinh miếu vượng cộng, hãm trừ; cát tinh lớn (Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Hóa Lộc Quyền Khoa) cộng, sát tinh (Kình Đà, Hỏa Linh, Không Kiếp, Hóa Kỵ, Hình, Kiếp Sát...) trừ. Sao tại cung tính đủ, cung xung chiếu tính 60%, hai cung tam hợp tính 45%. Điểm giới hạn trong khoảng 5 đến 98. Đây là cách chấm tự đặt để tham khảo, không phải quy tắc cổ thư.</p></details>`}
 const VERD=[[7,'Rất tốt','vt5'],[3.5,'Tốt','vt4'],[1,'Khá','vt3'],[-2,'Trung bình','vt2'],[-99,'Cần cẩn trọng','vt1']];
 const verdict=s=>VERD.find(v=>s>=v[0]);
 const auxName=k=>AUX[k][0];
@@ -483,7 +483,7 @@ function detail(c,k){
   const H=[];const sec=(t,b)=>{if(b)H.push(`<section><h4>${t}</h4>${b}</section>`)};
   const pr=a=>a.filter(Boolean).map(x=>`<p>${x}</p>`).join('');
   // tổng quan
-  sec('Tổng quan',pr([`Cung ${cg[0]} an tại ${CAN[p.can]} ${CHI[p.z]}, chủ về ${cg[2]}. ${vo?'Cung vô chính diệu, mượn chính tinh cung đối diện (Thiên Di của cung này) để luận.':`Chính tinh: ${p.main.map(s=>`${S[s.k].n} ${BW[s.b]} địa`).join(', ')}.`} Đánh giá chung: <b class="${v[2]}">${v[1]}</b>, ${diem(sc).toFixed(1)} trên 10 điểm.`]));
+  sec('Tổng quan',pr([`Cung ${cg[0]} an tại ${CAN[p.can]} ${CHI[p.z]}, chủ về ${cg[2]}. ${vo?'Cung vô chính diệu, mượn chính tinh cung đối diện (Thiên Di của cung này) để luận.':`Chính tinh: ${p.main.map(s=>`${S[s.k].n} ${BW[s.b]} địa`).join(', ')}.`} Đánh giá chung: <b class="${v[2]}">${v[1]}</b>, ${diem(sc)} trên 100 điểm.`]));
   sec('Chấm điểm cung',scoreHtml(c,z));
   // chính tinh
   const ct=[];
@@ -579,7 +579,7 @@ function render(o){
   const auxHtml=s=>{const a=AUX[s.k];return`<span class="e-${EC[a[1]]}${a[3]?' rs':''}">${a[0]}${s.b?`<i>${s.b}</i>`:''}${s.hoa?`<em>${s.hoa}</em>`:''}</span>`};
   let cells=P.map(p=>{const[r,cl]=GP[p.z],cg=CUNG[p.cung],now=p.z===N.dh,isTh=p.z===N.th;
     const good=p.aux.filter(s=>!AUX[s.k][2]),bad=p.aux.filter(s=>AUX[s.k][2]);
-    return`<div data-k="${p.cung}" class="cell${p.cung===0?' menh':''}${now?' now':''}${isTh?' th':''}" style="grid-area:${r}/${cl}"><div class="hz">${CHIH[p.z]}</div><div class="ch"><span class="pn">${cg[0]} <b class="cs ${verdict(palScore(c,p.z))[2]}" title="Điểm cung trên thang 10">${diem(palScore(c,p.z)).toFixed(1)}</b></span><span class="cz">${CAN[p.can]} ${CHI[p.z]}</span></div><ul class="mains">${p.main.map(s=>`<li class="e-${EC[S[s.k].e]} b-${s.b}">${S[s.k].n}<i>${s.b}</i>${s.hoa?`<em>${s.hoa}</em>`:''}</li>`).join('')}</ul><div class="ax"><div class="col">${good.map(auxHtml).join('')}</div><div class="col r">${bad.map(auxHtml).join('')}</div></div>${p.luu.length?`<div class="lu">${p.luu.map(x=>`<span${x.bad?' class="bad"':''}>L.${x.n}${x.on?` (${sname({k:x.on})})`:''}</span>`).join('')}</div>`:''}<div class="foot"><span>${p.dh}</span><span class="ts">${T.TSR[p.ts]}</span>${p.z===c.than?'<b>Thân</b>':''}${p.tuan?'<span class="tt">Tuần</span>':''}${p.triet?'<span class="tt">Triệt</span>':''}${isTh?`<span class="thn thb">Hạn ${N.Y}</span>`:`<span class="thn">${CHI[p.th]}</span>`}</div></div>`}).join('');
+    return`<div data-k="${p.cung}" class="cell${p.cung===0?' menh':''}${now?' now':''}${isTh?' th':''}" style="grid-area:${r}/${cl}"><div class="hz">${CHIH[p.z]}</div><div class="ch"><span class="pn">${cg[0]} <b class="cs ${verdict(palScore(c,p.z))[2]}" title="Điểm cung trên thang 100">${diem(palScore(c,p.z))}</b></span><span class="cz">${CAN[p.can]} ${CHI[p.z]}</span></div><ul class="mains">${p.main.map(s=>`<li class="e-${EC[S[s.k].e]} b-${s.b}">${S[s.k].n}<i>${s.b}</i>${s.hoa?`<em>${s.hoa}</em>`:''}</li>`).join('')}</ul><div class="ax"><div class="col">${good.map(auxHtml).join('')}</div><div class="col r">${bad.map(auxHtml).join('')}</div></div>${p.luu.length?`<div class="lu">${p.luu.map(x=>`<span${x.bad?' class="bad"':''}>L.${x.n}${x.on?` (${sname({k:x.on})})`:''}</span>`).join('')}</div>`:''}<div class="foot"><span>${p.dh}</span><span class="ts">${T.TSR[p.ts]}</span>${p.z===c.than?'<b>Thân</b>':''}${p.tuan?'<span class="tt">Tuần</span>':''}${p.triet?'<span class="tt">Triệt</span>':''}${isTh?`<span class="thn thb">Hạn ${N.Y}</span>`:`<span class="thn">${CHI[p.th]}</span>`}</div></div>`}).join('');
   const nm=o.name?esc(o.name):'Không tên';
   cells+=`<div class="center"><div class="big">命</div><h3>${nm}</h3><dl><dt>Dương lịch</dt><dd>${String(o.d).padStart(2,'0')}/${String(o.mo).padStart(2,'0')}/${o.y}, ${String(o.hh).padStart(2,'0')}:${String(o.mi).padStart(2,'0')}</dd><dt>Âm lịch</dt><dd>${L.d}/${L.m}${L.leap?' (nhuận)':''} năm ${CAN[c.yc]} ${CHI[c.yz]}</dd><dt>Giờ sinh</dt><dd>giờ ${CHI[c.h]} <span class="han">${CHIH[c.h]}時</span></dd><dt>Tuổi</dt><dd>${c.duong?'Dương':'Âm'} ${c.nam?'Nam':'Nữ'}</dd><dt>Bản mệnh</dt><dd>${c.banMenh}</dd><dt>Cục</dt><dd>${c.cucName}</dd><dt>Mệnh chủ</dt><dd>${c.menhChu}</dd><dt>Thân chủ</dt><dd>${c.thanChu}</dd><dt>Âm dương</dt><dd>${c.thuanLy?'Âm dương thuận lý':'Âm dương nghịch lý'}</dd><dt>Năm xem hạn</dt><dd>${CAN[N.yc]} ${CHI[N.yz]} ${N.Y}</dd><dt>Tuổi âm</dt><dd>${age>0?age:'chưa sinh'}</dd></dl></div>`;
   $('chart').innerHTML=cells;
@@ -595,12 +595,12 @@ function render(o){
 
   // palaces
   window.__c=c;
-  $('ov').innerHTML=CUNG.map((cg,k)=>{const z=mod(c.menh-k),s=palScore(c,z),v=verdict(s);return`<button type="button" class="ovr" data-k="${k}"><span class="on">${cg[0]}</span>${bar(s,v[2])}<b class="${v[2]}">${diem(s).toFixed(1)}</b></button>`}).join('');
+  $('ov').innerHTML=CUNG.map((cg,k)=>{const z=mod(c.menh-k),s=palScore(c,z),v=verdict(s);return`<button type="button" class="ovr" data-k="${k}"><span class="on">${cg[0]}</span>${bar(s,v[2])}<b class="${v[2]}">${diem(s)}</b></button>`}).join('');
   $('pal').innerHTML=CUNG.map((cg,k)=>{const p=P[mod(c.menh-k)],vo=p.main.length===0,ms=vo?P[mod(p.z+6)].main:p.main,d=detail(c,k);
     const first=ms.length?SIN[ms[0].k][k]:'';
     const hl=p.aux.filter(x=>(CATW[x.k]>=2||SATW[x.k]>=2)).map(x=>`<span class="${AUX[x.k][2]?'bd':'gd'}">${AUX[x.k][0]}</span>`).join('');
     const hs=[...p.main,...p.aux].filter(x=>x.hoa).map(x=>`<span class="${x.hoa==='Kỵ'?'bd':'gd'}">Hóa ${x.hoa}</span>`).join('');
-    return`<button type="button" class="pc" data-k="${k}"><div class="han">${cg[1]}</div><h3>${cg[0]} <span class="cz">· ${CHI[p.z]}, đại hạn ${p.dh}</span></h3><div class="st">${vo?'Vô chính diệu':p.main.map(s=>`<span class="e-${EC[S[s.k].e]}">${S[s.k].n}</span>`).join(', ')} </div><div class="sc10"><b class="${d.v[2]}">${diem(d.sc).toFixed(1)}</b>/10 ${bar(d.sc,d.v[2])}<span class="vt ${d.v[2]}">${d.v[1]}</span></div><p>${vo?'Mượn sao đối cung. ':''}${first}</p>${hl||hs?`<div class="chips">${hs}${hl}</div>`:''}<span class="more">Xem luận giải chi tiết →</span></button>`}).join('');
+    return`<button type="button" class="pc" data-k="${k}"><div class="han">${cg[1]}</div><h3>${cg[0]} <span class="cz">· ${CHI[p.z]}, đại hạn ${p.dh}</span></h3><div class="st">${vo?'Vô chính diệu':p.main.map(s=>`<span class="e-${EC[S[s.k].e]}">${S[s.k].n}</span>`).join(', ')} </div><div class="sc10"><b class="${d.v[2]}">${diem(d.sc)}</b>/100 ${bar(d.sc,d.v[2])}<span class="vt ${d.v[2]}">${d.v[1]}</span></div><p>${vo?'Mượn sao đối cung. ':''}${first}</p>${hl||hs?`<div class="chips">${hs}${hl}</div>`:''}<span class="more">Xem luận giải chi tiết →</span></button>`}).join('');
   // vận hạn
   const nmK=z=>CUNG[P[z].cung][0],kOf=z=>P[z].cung;
   const vh=[];
