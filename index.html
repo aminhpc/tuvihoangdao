@@ -130,6 +130,13 @@ dialog::backdrop{background:rgba(10,3,3,.72)}
 #dlgX{background:none;color:var(--gold);font-size:22px;padding:0 10px;border:1px solid var(--line)}
 .dlgb{overflow-y:auto;padding:4px 20px 12px}
 .dlgb section{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.qa .qchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.qchip{background:#341915;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:7px 14px;min-height:36px;font:14.5px 'Be Vietnam Pro',sans-serif;text-align:left}.qchip:hover{border-color:var(--gold);color:var(--gold);background:#3d1d17}
+.qlog{display:grid;gap:12px;margin:10px 0}.qitem{border-left:2px solid var(--gold);padding:2px 0 2px 12px}
+.qq{color:var(--gold)!important;font-weight:600}.qq::before{content:'問 ';font-family:var(--hfont);color:var(--red)}
+.qa-a{white-space:pre-wrap;font-size:15.5px;line-height:1.6;color:#efdfbe}.qa-a p{white-space:normal}
+.qform{display:flex;gap:8px;margin-top:6px}.qin{flex:1;min-width:0;background:#1a0a0c;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font:15px 'Be Vietnam Pro',sans-serif}.qin:focus{outline:2px solid var(--gold);outline-offset:1px}
+.qjump{margin-top:8px}
 .dlgb h4{font-family:var(--dfont);font-size:22px;color:var(--gold);margin:0 0 6px;font-weight:600}
 .dlgb p,.dlgb li{font-size:15.5px;line-height:1.6;margin:0 0 6px;color:#efdfbe}
 .dlgnav{display:flex;justify-content:space-between;padding:8px 20px;border-top:1px solid var(--line)}
@@ -623,10 +630,126 @@ function render(o){
   $('stars').innerHTML=ORDER.map(k=>{const s=S[k];return`<article class="sc${keys.includes(k)?' on':''}">${emblem(k,false)}<div><h3>${s.n}<span class="han">${s.h}</span></h3><p><span class="e-${EC[s.e]}">${s.e}</span> · ${s.t}</p><p>${s.tuong}</p></div></article>`}).join('');
 }
 
+/* ---------- hỏi đáp từng cung ---------- */
+const NGOAI={tuvi:'dáng người đầy đặn, mặt vuông hoặc tròn, da sáng, phong thái đĩnh đạc, trông có uy',thienco:'người mảnh dẻ, cao vừa, mặt thanh, mắt sáng và lanh lợi, cử chỉ nhanh nhẹn',thaiduong:'mặt sáng, đầy đặn, dáng khỏe, giọng nói to rõ, cử chỉ dứt khoát',vukhuc:'dáng rắn chắc, không cao lắm, mặt vuông, nét cứng cỏi, giọng chắc',thiendong:'mặt tròn bầu bĩnh, dáng đầy đặn, dễ mến, thường trông trẻ hơn tuổi',liemtrinh:'mày rậm, mắt sắc, gò má cao, có sức hút mạnh khó giải thích',thienphu:'dáng đầy đặn, da sáng, gương mặt phúc hậu, ăn mặc chỉn chu',thaiam:'da sáng, nét thanh tú, dịu dàng, ưa nhìn, có nét thơ mộng',thamlang:'hấp dẫn, có duyên, ánh mắt đa tình, thích chưng diện',cumon:'nét mặt sắc, miệng rộng hoặc môi đầy, ăn nói lưu loát',thientuong:'mặt vuông đầy đặn, đoan trang, ăn mặc gọn gàng lịch sự',thienluong:'già dặn trước tuổi, mặt hơi dài, phong thái điềm đạm như người lớn',thatsat:'mắt to sắc, dáng rắn rỏi, đi đứng nhanh, có uy',phaquan:'lưng dày vai rộng, mày rậm, dáng khỏe, phong cách phá cách'};
+const YEU={tuvi:'thích làm chủ gia đình, lo cho thể diện chung; cần được tôn trọng hơn là bị góp ý thẳng trước mặt người khác',thienco:'quan tâm từng chi tiết, hay lo và hay khuyên; cần được trò chuyện, cùng bàn bạc kế hoạch',thaiduong:'hào phóng, che chở, sẵn sàng hy sinh; nhưng hay bận việc bên ngoài, đôi lúc vô tâm chuyện nhỏ',vukhuc:'thể hiện tình cảm bằng hành động và lo kinh tế, ít lời ngọt; cứng tính nên cần mềm mỏng khi bất đồng',thiendong:'chiều chuộng, vui vẻ, dễ tha thứ; đôi khi ỷ lại, ngại việc khó',liemtrinh:'yêu nồng nhiệt, có tính chiếm hữu và dễ ghen; rất chung thủy khi được tin tưởng',thienphu:'chăm lo, vun vén, giữ của cho gia đình; thích sự ổn định, ngại thay đổi lớn',thaiam:'dịu dàng, tinh tế, để ý cảm xúc người kia; hay giữ buồn trong lòng, cần được hỏi han',thamlang:'lãng mạn, biết chiều, thích cái mới; cần sự hấp dẫn và mới mẻ để giữ lửa',cumon:'thẳng thắn, hay góp ý, dễ cãi nhưng cũng nhanh làm lành; cần nói chuyện rõ ràng, tránh để nghi ngờ',thientuong:'chu toàn, công bằng, hay giúp đỡ người khác; ngại xung đột nên đôi khi im lặng chịu đựng',thienluong:'che chở như người lớn, hay dạy bảo; chín chắn nhưng có lúc gia trưởng, khô khan',thatsat:'mạnh mẽ, quyết đoán, ít khi chiều theo ý người khác; bảo vệ gia đình rất quyết liệt',phaquan:'sống thật, khó đoán, thích thay đổi; tình cảm mãnh liệt nhưng cần tự do'};
+const TUOI={tuvi:1,thienphu:1,thienluong:1,thaiduong:.5,vukhuc:.5,thientuong:.3,thiendong:-1,thaiam:-.5,thienco:-.7,thamlang:-.5};
+const pal=(c,k)=>c.P[mod(c.menh-k)];
+const msOf=(c,z)=>c.P[z].main.length?c.P[z].main:c.P[mod(z+6)].main;
+const hasK=(p,ks)=>[...p.main,...p.aux].filter(x=>ks.includes(x.k));
+const hoaIn=p=>[...p.main,...p.aux].filter(x=>x.hoa);
+const nm2=a=>a.map(x=>sname(x)).join(', ');
+const yrChi=y=>mod(y+8);
+const hlAt=y=>{const yz=yrChi(y);return{hl:mod(3-yz),hy:mod(9-yz)}}; // Hồng Loan, Thiên Hỷ lưu
+function nextYears(c,z,n=3){const Y=c.nien.Y,out=[];for(let y=Y;y<Y+12&&out.length<n;y++)if(c.P[z].th===yrChi(y)&&y-c.L.y+1>0)out.push(y);return out}
+const QA={};
+QA.ptNguoi=(c,z)=>{const p=c.P[z],ms=msOf(c,z),vo=!p.main.length,ban=c.nam?'vợ':'chồng',o=[];
+  o.push(`${vo?`Cung Phu Thê vô chính diệu, mượn ${nm2(ms)} ở cung đối diện để luận, nên hình ảnh người ${ban} không cố định, thay đổi nhiều theo hoàn cảnh gặp gỡ. `:''}Người ${ban} mang khí chất ${ms.map(s=>S[s.k].n).join(' và ')}. ${ms.map(s=>`${S[s.k].n}: ${S[s.k].tinh.charAt(0).toLowerCase()+S[s.k].tinh.slice(1)}`).join(' ')}`);
+  ms.forEach(s=>o.push(SIN[s.k][2]));
+  const add=[];const ax=p.aux.map(x=>x.k);
+  if(ax.includes('vanxuong')||ax.includes('vankhuc'))add.push('có học, nói năng có duyên');
+  if(ax.includes('taphu')||ax.includes('huubat'))add.push('đảm đang, giúp được việc cho bạn');
+  if(ax.includes('locton')||hoaIn(p).some(x=>x.hoa==='Lộc'))add.push('biết làm ra và giữ tiền');
+  if(ax.includes('daohoa')||ax.includes('hongloan'))add.push('ưa nhìn, có duyên, được nhiều người để ý');
+  if(ax.includes('thienkhoi')||ax.includes('thienviet'))add.push('có gia thế hoặc được người trên quý');
+  if(ax.includes('kinhduong')||ax.includes('hoatinh'))add.push('nóng tính, nói thẳng');
+  if(ax.includes('dala')||ax.includes('linhtinh'))add.push('hay để bụng, chậm bộc lộ');
+  if(ax.includes('thienhinh'))add.push('nghiêm khắc, nguyên tắc');
+  if(ax.includes('hoacai'))add.push('có gu thẩm mỹ, hơi kiêu');
+  if(ax.includes('thiendieu'))add.push('đa tình, lãng mạn');
+  if(add.length)o.push(`Phụ tinh tại cung cho thấy thêm: ${add.join('; ')}.`);
+  return o};
+QA.ptNgoai=(c,z)=>{const ms=msOf(c,z),ban=c.nam?'vợ':'chồng',o=[`Theo chính tinh, người ${ban} thường có ${ms.map(s=>NGOAI[s.k]).join('; pha thêm nét ')}.`];
+  const ax=c.P[z].aux.map(x=>x.k);
+  if(ax.includes('daohoa')||ax.includes('hongloan')||ax.includes('thiendieu'))o.push('Có Đào Hồng hoặc Thiên Diêu: người ấy có sức hút, ngoại hình khá nổi bật.');
+  if(ax.includes('hoacai'))o.push('Hoa Cái: ăn mặc có gu, phong thái sang.');
+  if(ax.includes('kinhduong')||ax.includes('thienhinh'))o.push('Kình Dương hoặc Thiên Hình: trên người có thể có sẹo nhỏ hoặc nốt ruồi, nét mặt cương.');
+  const t=ms.reduce((a,s)=>a+(TUOI[s.k]||0),0);
+  o.push(t>=.8?`Tuổi tác: thường lớn tuổi hơn bạn, hoặc chín chắn hơn hẳn.`:t<=-.5?'Tuổi tác: thường nhỏ tuổi hơn hoặc trông trẻ hơn tuổi thật.':'Tuổi tác: không chênh nhiều, khoảng ngang tuổi.');
+  if(ax.includes('cothan')||ax.includes('quatu'))o.push('Có Cô Thần hoặc Quả Tú: dễ chênh tuổi khá nhiều, hoặc lập gia đình muộn.');
+  return o};
+QA.ptKhi=(c,z)=>{const p=c.P[z],ms=msOf(c,z),o=[];let late=0,early=0;const why=[];
+  const LATE=['thatsat','phaquan','thamlang','vukhuc','liemtrinh','cumon'],EARLY=['thiendong','thaiam','thienphu','thientuong'];
+  ms.forEach(s=>{if(LATE.includes(s.k)){late++;why.push(`${S[s.k].n} (nên lập gia đình muộn thì bền)`)}if(EARLY.includes(s.k)){early++;why.push(`${S[s.k].n} (duyên đến tự nhiên)`)}});
+  const L=hasK(p,['cothan','quatu','kinhduong','dala','diakhong','diakiep','thienhinh']);if(L.length){late+=L.length*.6;why.push(`${nm2(L)} làm duyên chậm hoặc có trắc trở lúc đầu`)}
+  const E=hasK(p,['hongloan','thienhy','daohoa']);if(E.length){early+=E.length*.8;why.push(`${nm2(E)} báo duyên đến sớm, có hỷ sự`)}
+  if(p.tuan||p.triet){late+=1;why.push(`${p.triet?'Triệt':'Tuần'} án ngữ nên duyên đầu hay lỡ`)}
+  o.push(late>early+.5?`Lá số nghiêng về kết hôn muộn, thường sau 28 đến 30 tuổi mới ổn định; cưới sớm dễ trục trặc. Lý do: ${why.join('; ')}.`:early>late+.5?`Lá số nghiêng về duyên đến sớm, khoảng 22 đến 27 tuổi đã có thể lập gia đình. Lý do: ${why.join('; ')}.`:`Duyên đến vào độ tuổi bình thường, khoảng 25 đến 30 tuổi. ${why.length?'Các yếu tố: '+why.join('; ')+'.':''}`);
+  const Y=c.nien.Y,mz=c.menh,list=[];
+  for(let y=Y;y<Y+10;y++){const a=y-c.L.y+1;if(a<16)continue;const{hl,hy}=hlAt(y),r=[];
+    if(hl===z||hl===mz)r.push('lưu Hồng Loan');if(hy===z||hy===mz)r.push('lưu Thiên Hỷ');if(c.P[z].th===yrChi(y))r.push('tiểu hạn vào Phu Thê');if(yrChi(y)===z)r.push('Thái Tuế đến Phu Thê');
+    if(r.length)list.push(`${y} (${CAN[mod(y+6,10)]} ${CHI[yrChi(y)]}, ${a} tuổi): ${r.join(', ')}`)}
+  if(list.length)o.push(`Các năm có dấu hiệu hỷ sự, dễ gặp người hoặc tiến tới hôn nhân trong 10 năm tới:<br>${list.join('<br>')}`);
+  const dh=c.P[z].dh;o.push(`Đại hạn ${dh} đến ${dh+9} tuổi đi qua cung Phu Thê: mười năm đó chuyện tình duyên, hôn nhân là trọng tâm của đời bạn.`);
+  return o};
+QA.ptBen=(c,z)=>{const p=c.P[z],bd=[],sc=palScore(c,z,bd),v=verdict(sc),ps=bd.filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,4).map(x=>x[1]),ng=bd.filter(x=>x[2]<0).sort((a,b)=>a[2]-b[2]).slice(0,4).map(x=>x[1]),o=[`Cung Phu Thê được ${diem(sc)} trên 100 điểm, mức ${v[1].toLowerCase()}. ${ps.length?`Yếu tố nâng đỡ hôn nhân (tính cả sao hội chiếu): ${ps.join(', ')}. `:''}${ng.length?`Yếu tố gây trở ngại: ${ng.join(', ')}.`:''}`];
+  const good=hasK(p,['taphu','huubat','hongloan','thienhy','thienduc','nguyetduc','longtri','phuongcac','giaithan','thienkhoi','thienviet','locton']);
+  const bad=hasK(p,['kinhduong','dala','hoatinh','linhtinh','diakhong','diakiep','thienhinh','cothan','quatu','thienkhoc','thienhu','thiendieu','phatoai']);
+  const hs=hoaIn(p);
+  if(good.length||hs.some(x=>x.hoa!=='Kỵ'))o.push(`Điểm giữ hôn nhân: ${[...good.map(sname),...hs.filter(x=>x.hoa!=='Kỵ').map(x=>'Hóa '+x.hoa)].join(', ')}. Hai người có duyên nợ, gặp chuyện thì có người hòa giải.`);
+  if(bad.length||hs.some(x=>x.hoa==='Kỵ'))o.push(`Điểm dễ gây sóng gió: ${[...bad.map(sname),...hs.filter(x=>x.hoa==='Kỵ').map(x=>'Hóa Kỵ ('+sname(x)+')')].join(', ')}. ${hs.some(x=>x.hoa==='Kỵ')?'Hóa Kỵ ở Phu Thê hay sinh hiểu lầm, giận dỗi, cần nói thẳng với nhau thay vì đoán ý. ':''}${hasK(p,['cothan','quatu']).length?'Cô Quả dễ khiến hai người sống cạnh mà vẫn thấy cô đơn, cần dành thời gian riêng cho nhau. ':''}${hasK(p,['diakhong','diakiep']).length?'Không Kiếp: tránh để tiền bạc chung gây mâu thuẫn. ':''}`);
+  if(p.tuan||p.triet)o.push(`${[p.tuan&&'Tuần',p.triet&&'Triệt'].filter(Boolean).join(', ')} tại Phu Thê: mối duyên đầu dễ dang dở hoặc gặp cản trở từ gia đình; kết hôn muộn một chút thì phá được thế này.`);
+  const opp=c.P[mod(z+6)];if(hoaIn(opp).some(x=>x.hoa==='Kỵ'))o.push(`Hóa Kỵ từ cung ${CUNG[opp.cung][0]} chiếu vào: áp lực bên ngoài (công việc, người thứ ba, gia đình hai bên) dễ ảnh hưởng tới hôn nhân.`);
+  if(c.than===z)o.push('Thân cư Phu Thê: về sau đời bạn gắn rất chặt với người bạn đời, hôn nhân ảnh hưởng lớn tới sự nghiệp và hạnh phúc.');
+  o.push(sc>=1?'Nhìn chung hôn nhân có nền tảng tốt, chỉ cần vun vén là bền.':'Hôn nhân cần nhiều nhẫn nại hơn bình thường; hiểu tính nhau từ sớm và kết hôn khi đã chín chắn sẽ giảm được phần lớn trắc trở.');
+  return o};
+QA.ptGap=(c,z)=>{const p=c.P[z],ax=[...p.aux,...c.P[mod(z+6)].aux].map(x=>x.k),o=[];
+  if(ax.includes('thienma'))o.push('Thiên Mã: dễ gặp khi đi xa, đi công tác, du lịch, hoặc người ấy ở xa quê bạn.');
+  if(ax.includes('vanxuong')||ax.includes('vankhuc')||hoaIn(p).some(x=>x.hoa==='Khoa'))o.push('Xương Khúc hoặc Hóa Khoa: quen nhau ở trường lớp, khóa học, môi trường chữ nghĩa.');
+  if(ax.includes('taphu')||ax.includes('huubat'))o.push('Tả Hữu: qua bạn bè, người quen giới thiệu.');
+  if(ax.includes('thienkhoi')||ax.includes('thienviet'))o.push('Khôi Việt: qua cấp trên, người lớn tuổi hoặc môi trường công sở.');
+  if(ax.includes('locton')||hoaIn(p).some(x=>x.hoa==='Lộc'))o.push('Lộc Tồn hoặc Hóa Lộc: qua công việc, làm ăn, giao dịch.');
+  if(ax.includes('daohoa')||ax.includes('hongloan')||ax.includes('thiendieu'))o.push('Đào Hồng Diêu: tiếng sét ái tình ở chỗ đông vui, tiệc tùng, mạng xã hội.');
+  if(ax.includes('hoacai'))o.push('Hoa Cái: nơi nghệ thuật, chùa chiền, sinh hoạt tinh thần.');
+  if(ax.includes('thienhy'))o.push('Thiên Hỷ: trong một dịp vui như đám cưới, sinh nhật.');
+  if(!o.length)o.push('Không có sao chỉ rõ nơi gặp: thường quen qua môi trường quen thuộc hằng ngày như chỗ làm, hàng xóm, người cùng vòng bạn bè.');
+  const ms=msOf(c,z);o.push(`Nghề nghiệp hợp với người ấy: ${ms.map(s=>S[s.k].nghe.replace(/\.$/,'')).join('; ')}.`);
+  return o};
+QA.ptHop=(c,z)=>{const ms=msOf(c,z),o=[`Cách người ấy yêu và đối xử với bạn: ${ms.map(s=>YEU[s.k]).join('. Ngoài ra, ')}.`];
+  const m=msOf(c,c.menh);o.push(`Mệnh bạn có ${m.map(s=>S[s.k].n).join(', ')} (${m.map(s=>S[s.k].kw).join('; ')}). ${m.some(s=>['thatsat','phaquan','liemtrinh','vukhuc','tuvi'].includes(s.k))&&ms.some(s=>['thatsat','phaquan','liemtrinh','vukhuc','tuvi'].includes(s.k))?'Cả hai đều cứng tính, dễ va nhau; nên chia rõ việc ai quyết, tránh tranh phần thắng.':'Hai tính cách bổ sung cho nhau được, chỉ cần tôn trọng khác biệt.'}`);
+  o.push(`Lời khuyên: ${ADV[2][palScore(c,z)>=1?0:1]}`);return o};
+QA.tom=(c,z,k)=>{const bd=[],s=palScore(c,z,bd),v=verdict(s),pos=bd.filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,3).map(x=>x[1]),neg=bd.filter(x=>x[2]<0).sort((a,b)=>a[2]-b[2]).slice(0,3).map(x=>x[1]),ms=msOf(c,z);
+  return[`Cung ${CUNG[k][0]} được ${diem(s)}/100, mức ${v[1].toLowerCase()}.`,...ms.map(x=>SIN[x.k][k]),pos.length?`Điểm mạnh: ${pos.join(', ')}.`:'',neg.length?`Điểm yếu: ${neg.join(', ')}.`:'']};
+QA.nam=(c,z,k)=>{const p=c.P[z],ys=nextYears(c,z),o=[`Đại hạn ${p.dh} đến ${p.dh+9} tuổi (khoảng năm ${c.L.y+p.dh-1} đến ${c.L.y+p.dh+8}) là mười năm việc ${CUNG[k][2]} nổi bật nhất.`];
+  if(ys.length)o.push(`Tiểu hạn đi vào cung này các năm ${ys.join(', ')}: năm đó chuyện ${CUNG[k][2]} được chú ý nhiều.`);
+  const lh=c.nien.luuHoa.filter(x=>x.z===z);if(lh.length)o.push(`Năm ${c.nien.Y} có ${lh.map(x=>`Hóa ${x.hoa} (${sname({k:x.k})})`).join(', ')} lưu vào đây: ${lh.some(x=>x.hoa==='Kỵ')?'cẩn trọng trong việc của cung này':'năm thuận cho việc của cung này'}.`);
+  return o};
+QA.lam=(c,z,k)=>{const p=c.P[z],o=[ADV[k][palScore(c,z)>=1?0:1]];const bad=hasK(p,['kinhduong','dala','hoatinh','linhtinh','diakhong','diakiep']);
+  if(bad.length)o.push(`Để hóa giải ${nm2(bad)}: giữ bình tĩnh, làm chậm mà chắc, tránh quyết định lúc nóng giận, việc lớn nên có người góp ý.`);return o};
+QA.sk=(c,z,k)=>[...msOf(c,z).map(x=>SIN[x.k][k])];
+const QS={2:[['Vợ/chồng của tôi là người thế nào?','ptNguoi'],['Ngoại hình, tuổi tác của người ấy?','ptNgoai'],['Khi nào tôi lập gia đình?','ptKhi'],['Hôn nhân có bền không?','ptBen'],['Gặp người ấy ở đâu, làm nghề gì?','ptGap'],['Người ấy đối xử với tôi ra sao, hợp nhau không?','ptHop']]};
+const QG=[['Tóm tắt nhanh cung này','tom'],['Năm nào cung này nổi bật?','nam'],['Nên làm gì để tốt hơn?','lam']];
+const QX={0:'Tôi hợp nghề gì?',4:'Tôi kiếm tiền bằng gì thì hợp?',5:'Tôi cần để ý bệnh gì?',8:'Nghề nghiệp nào hợp với tôi?',3:'Con cái tôi sẽ thế nào?',9:'Nhà cửa, đất đai của tôi ra sao?',11:'Quan hệ với cha mẹ thế nào?'};
+const qsFor=k=>{const a=(QS[k]||[]).slice();if(QX[k])a.push([QX[k],'sk']);return a.concat(QG)};
+const KW=[[/ngoại hình|đẹp|xấu|cao|thấp|mập|gầy|tuổi|lớn tuổi|nhỏ tuổi|trông/,'ptNgoai'],[/khi nào|bao giờ|năm nào|cưới|kết hôn|lấy (vợ|chồng)|lập gia đình/,'ptKhi'],[/bền|ly hôn|ly dị|chia tay|ngoại tình|hạnh phúc|sóng gió|cãi/,'ptBen'],[/gặp|ở đâu|quen|nghề|làm gì|công việc/,'ptGap'],[/hợp|đối xử|yêu|thương|chiều/,'ptHop'],[/thế nào|người ra sao|tính|là người|bạn đời|vợ|chồng/,'ptNguoi']];
+const KWG=[[/năm nào|khi nào|bao giờ|lúc nào/,'nam'],[/làm gì|cải thiện|hóa giải|khuyên/,'lam'],[/nghề|bệnh|tiền|con|nhà|cha|mẹ/,'sk']];
+function qaAns(c,k,f){const z=mod(c.menh-k);return QA[f](c,z,k).filter(Boolean)}
+function qaHtml(k){return`<section class="qa" data-q="${k}"><h4>Hỏi thêm về cung ${CUNG[k][0]}</h4><p class="fine">Chọn câu gợi ý, hoặc tự gõ câu hỏi. Câu trả lời dựa trên các sao trong lá số của bạn, chỉ để tham khảo.</p><div class="qchips">${qsFor(k).map(([q,f])=>`<button type="button" class="qchip" data-f="${f}">${q}</button>`).join('')}</div><div class="qlog" aria-live="polite"></div><form class="qform"><input class="qin" type="text" maxlength="300" placeholder="${k===2?'Ví dụ: bạn đời tôi có giàu không?':'Gõ câu hỏi về cung '+CUNG[k][0]+'...'}" aria-label="Câu hỏi về cung ${CUNG[k][0]}"><button type="submit">Hỏi</button></form><p class="fine qmode">${SAMPLE_FN?'Câu hỏi tự gõ được Claude trả lời theo lá số của bạn.':''}</p></section>`}
+let SAMPLE_FN=null;try{window.claude&&window.claude.use&&window.claude.use('sample').then(s=>{SAMPLE_FN=s;document.querySelectorAll('.qmode').forEach(e=>e.textContent=s?'Câu hỏi tự gõ được Claude trả lời theo lá số của bạn.':'')}).catch(()=>{})}catch(e){}
+const QHIST={};
+function chartText(c){const P=c.P,N=c.nien;const L=[`Lá số: ${c.nam?'Nam':'Nữ'}, sinh năm âm lịch ${CAN[c.yc]} ${CHI[c.yz]} (${c.L.y}), ${c.L.d}/${c.L.m} âm lịch, giờ ${CHI[c.h]}. Bản mệnh ${c.banMenh}, ${c.cucName}. Năm xem ${N.Y}, ${N.age} tuổi âm. Thân cư ${CUNG[P[c.than].cung][0]}.`];
+  for(let k=0;k<12;k++){const z=mod(c.menh-k),p=P[z];L.push(`${CUNG[k][0]} (${CAN[p.can]} ${CHI[p.z]}, đại hạn ${p.dh}, ${diem(palScore(c,z))}/100): chính tinh ${p.main.length?p.main.map(s=>S[s.k].n+' '+BW[s.b]+(s.hoa?' hóa '+s.hoa:'')).join(', '):'vô chính diệu'}; phụ tinh ${p.aux.map(s=>AUX[s.k][0]+(s.hoa?' hóa '+s.hoa:'')).join(', ')||'không'}${p.tuan?'; Tuần':''}${p.triet?'; Triệt':''}.`)}
+  if(N.luuHoa)L.push(`Tứ hóa lưu niên ${N.Y}: ${N.luuHoa.map(x=>sname({k:x.k})+' hóa '+x.hoa+' tại '+CUNG[P[x.z].cung][0]).join(', ')}.`);
+  return L.join('\n')}
+function qaPush(box,q,a){const d=document.createElement('div');d.className='qitem';const qq=document.createElement('p');qq.className='qq';qq.textContent=q;d.appendChild(qq);const aa=document.createElement('div');aa.className='qa-a';if(a!=null)aa.innerHTML=a;d.appendChild(aa);box.querySelector('.qlog').appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});return aa}
+const fmtAns=a=>a.map(x=>`<p>${x}</p>`).join('');
+async function qaAsk(box,k,q){const c=window.__c;const t=q.toLowerCase();
+  if(SAMPLE_FN){const aa=qaPush(box,q,'<p class="fine">Đang xem lá số...</p>');const key=k+'|'+c.o.y+c.o.mo+c.o.d+c.o.hh;const h=QHIST[key]=QHIST[key]||[];
+    const sys=`Bạn là thầy tử vi Việt Nam, luận theo trường phái Tử Vi Đẩu Số (an sao kiểu Thái Thứ Lang). Dưới đây là lá số của người hỏi. Trả lời câu hỏi về cung ${CUNG[k][0]} (${CUNG[k][2]}), dựa vào sao trong cung đó, tam phương tứ chính, tứ hóa và vận hạn. Viết tiếng Việt, xưng "bạn", giọng ấm áp, cụ thể, 120 đến 220 chữ, 2 đến 4 đoạn ngắn, không dùng markdown, không gạch đầu dòng. Nêu tên sao làm căn cứ. Không phán điều chắc chắn về chết chóc, bệnh nặng; nhắc ngắn rằng đây là tham khảo nếu cần.\n\n${chartText(c)}`;
+    const msgs=h.length?[...h,{role:'user',content:q}]:[{role:'user',content:sys+'\n\nCâu hỏi: '+q}];
+    try{const r=await SAMPLE_FN(msgs,{cache:false,onText:({text})=>{aa.textContent=text}});aa.textContent=r.text;h.push({role:'user',content:msgs[msgs.length-1].content},{role:'assistant',content:r.text});return}
+    catch(e){if(e&&e.code==='not_granted')SAMPLE_FN=null;aa.parentNode.remove()}}
+  let f=null;if(k===2)for(const[re,ff]of KW)if(re.test(t)){f=ff;break}
+  if(!f)for(const[re,ff]of KWG)if(re.test(t)&&(ff!=='sk'||QX[k])){f=ff;break}
+  if(!f)f=k===2?'ptNguoi':'tom';
+  qaPush(box,q,fmtAns(qaAns(c,k,f))+'<p class="fine">Trả lời theo ý gần nhất với câu hỏi. Bấm các câu gợi ý ở trên để xem thêm khía cạnh khác.</p>')}
+document.addEventListener('click',e=>{const b=e.target.closest('.qchip');if(!b)return;const box=b.closest('.qa'),k=+box.dataset.q;qaPush(box,b.textContent,fmtAns(qaAns(window.__c,k,b.dataset.f)))});
+document.addEventListener('submit',e=>{const f=e.target.closest('.qform');if(!f)return;e.preventDefault();const i=f.querySelector('.qin'),q=i.value.trim();if(!q)return;i.value='';const box=f.closest('.qa');qaAsk(box,+box.dataset.q,q)});
+
 const dlg=$('dlg');
 function openPal(k){const c=window.__c,d=detail(c,k),z=mod(c.menh-k),p=c.P[z];
   $('dlgT').innerHTML=`<span class="han">${CUNG[k][1]}</span> Cung ${CUNG[k][0]} <span class="cz">${CAN[p.can]} ${CHI[p.z]}</span>`;
-  $('dlgB').innerHTML=d.html;
+  $('dlgB').innerHTML=`<button type="button" class="lnk qjump">Hỏi thêm về cung ${CUNG[k][0]} ↓</button>`+d.html+qaHtml(k);$('dlgB').querySelector('.qjump').onclick=()=>$('dlgB').querySelector('.qa').scrollIntoView({behavior:'smooth'});
   const nav=[mod(k-1,12),mod(k+1,12)];$('dlgP').dataset.k=nav[0];$('dlgN').dataset.k=nav[1];$('dlgP').textContent='← '+CUNG[nav[0]][0];$('dlgN').textContent=CUNG[nav[1]][0]+' →';
   if(!dlg.open)dlg.showModal();$('dlgB').scrollTop=0}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&(t.closest('#pal,#vh,#chart,.dlgnav,#ov')))openPal(+t.dataset.k)});
